@@ -17,7 +17,7 @@ export function BlogPreview() {
             <p className="font-mono text-[11.5px] tracking-[0.12em] text-accent uppercase">
               {t(blogCopy.homeEyebrow)}
             </p>
-            <h2 className="mt-3 font-serif text-3xl font-normal tracking-[-0.02em] text-ink sm:text-[38px] sm:leading-[1.12]">
+            <h2 className="mt-3 font-display text-3xl font-bold tracking-[-0.03em] text-ink sm:text-[36px] sm:leading-[1.12]">
               {t(blogCopy.homeTitle)}
             </h2>
             <p className="mt-3 text-[15px] leading-relaxed text-ink-soft">
@@ -63,7 +63,7 @@ export function BlogPreview() {
                   </span>
                 </div>
 
-                <h3 className="mt-2.5 font-serif text-[21px] leading-[1.24] font-normal text-ink transition-colors group-hover:text-accent">
+                <h3 className="mt-2.5 font-display text-[19px] leading-[1.3] font-semibold tracking-[-0.015em] text-ink transition-colors group-hover:text-accent">
                   <a
                     href={`/blog/${post.slug}`}
                     onClick={(event) => {

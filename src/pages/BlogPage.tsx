@@ -55,7 +55,7 @@ export function BlogPage() {
             <p className="font-mono text-[11.5px] tracking-[0.12em] text-accent uppercase">
               {t(blogCopy.eyebrow)}
             </p>
-            <h1 className="mt-3 font-serif text-4xl font-normal tracking-[-0.025em] text-ink sm:text-5xl">
+            <h1 className="mt-3 font-display text-4xl font-bold tracking-[-0.035em] text-ink sm:text-[46px]">
               {t(blogCopy.pageTitle)}
             </h1>
             <p className="mt-3.5 text-[15.5px] leading-relaxed text-ink-soft">
@@ -145,7 +145,7 @@ export function BlogPage() {
                   </span>
                 </div>
 
-                <h2 className="mt-3 font-serif text-2xl leading-[1.2] font-normal text-ink transition-colors group-hover:text-accent">
+                <h2 className="mt-3 font-display text-xl leading-[1.25] font-semibold tracking-[-0.02em] text-ink transition-colors group-hover:text-accent">
                   <a
                     href={`/blog/${post.slug}`}
                     onClick={(event) => {

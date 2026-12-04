@@ -77,7 +77,7 @@ export function Navbar() {
             }}
             className="flex items-baseline gap-2.5 text-ink transition-opacity hover:opacity-80"
           >
-            <span className="font-serif text-xl font-medium tracking-[-0.02em]">
+            <span className="font-display text-[17px] font-bold tracking-[-0.025em]">
               {site.name}
             </span>
             <span className="hidden font-mono text-[11px] tracking-[0.08em] text-muted uppercase lg:inline">

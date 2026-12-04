@@ -123,7 +123,7 @@ export function Contact() {
           <p className="font-mono text-[11.5px] tracking-[0.12em] text-accent uppercase">
             {t(uiCopy.contact.eyebrow)}
           </p>
-          <h2 className="mt-3 font-serif text-3xl font-normal tracking-[-0.02em] text-ink sm:text-[40px] sm:leading-[1.12]">
+          <h2 className="mt-3 font-display text-3xl font-bold tracking-[-0.03em] text-ink sm:text-[38px] sm:leading-[1.12]">
             {t(uiCopy.contact.title)}
           </h2>
           <p className="mt-4 text-[15px] leading-relaxed text-ink-soft">

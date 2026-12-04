@@ -55,7 +55,7 @@ export function BlogPostPage({ slug }: { slug: string }) {
     return (
       <section className="px-5 py-24 sm:px-8">
         <div className="mx-auto max-w-3xl text-center">
-          <h1 className="font-serif text-3xl text-ink">
+          <h1 className="font-display text-3xl font-bold text-ink">
             {t({ en: 'Article not found', tr: 'Yazı bulunamadı' })}
           </h1>
           <a
@@ -96,7 +96,7 @@ export function BlogPostPage({ slug }: { slug: string }) {
             {t(blogCategoryLabels[post.category])}
           </span>
 
-          <h1 className="mt-4 font-serif text-3xl leading-[1.12] font-normal tracking-[-0.025em] text-ink sm:text-[44px]">
+          <h1 className="mt-4 font-display text-3xl leading-[1.12] font-bold tracking-[-0.03em] text-ink sm:text-[40px]">
             {t(post.title)}
           </h1>
 
@@ -116,7 +116,7 @@ export function BlogPostPage({ slug }: { slug: string }) {
         <div className="mt-10 space-y-10">
           {post.sections.map((section) => (
             <section key={section.heading.en}>
-              <h2 className="font-serif text-2xl font-normal tracking-[-0.015em] text-ink sm:text-[26px]">
+              <h2 className="font-display text-xl font-semibold tracking-[-0.02em] text-ink sm:text-[23px]">
                 {t(section.heading)}
               </h2>
               <div className="mt-3.5 space-y-4 text-[15.5px] leading-[1.8] text-ink-soft">
@@ -172,7 +172,7 @@ export function BlogPostPage({ slug }: { slug: string }) {
                 <p className="font-mono text-[10.5px] text-accent uppercase">
                   {t(blogCategoryLabels[item.category])} · {t(item.readTime)}
                 </p>
-                <p className="mt-2 font-serif text-xl leading-snug text-ink transition-colors group-hover:text-accent">
+                <p className="mt-2 font-display text-lg leading-snug font-semibold tracking-[-0.015em] text-ink transition-colors group-hover:text-accent">
                   {t(item.title)}
                 </p>
                 <p className="mt-3 inline-flex items-center gap-1 text-xs font-medium text-muted group-hover:text-ink">

@@ -13,7 +13,7 @@ Personal engineering portfolio for **Reha Demircan** — Software Engineer focus
 
 ## Architecture & Highlights
 
-- **Light & Night editorial design system:** Warm stone (`#F6F4EF`) and warm obsidian (`#0E0E0D`) themes persisted in `localStorage` with a no-flash bootstrap script, hairline typography (`Newsreader`, `Plus Jakarta Sans`, `IBM Plex Mono`), and complete **EN / TR** bilingual localization.
+- **Light & Night editorial design system:** Warm stone (`#F6F4EF`) and warm obsidian (`#0E0E0D`) themes persisted in `localStorage` with a no-flash bootstrap script, modern sans/mono typography (`Plus Jakarta Sans`, `IBM Plex Mono`), and complete **EN / TR** bilingual localization.
 - **Dedicated project pages (`/projects` & `/projects/:slug`):** Full-page showcase index and individual case-study pages for every project—with interactive screen galleries, Fathom's monorepo architecture diagram, problem/solution breakdowns, engineering trade-offs, verification notes, and previous/next project navigation.
 - **Bilingual Engineering Blog (`/blog` & `/blog/:slug`):** Category-filtered technical articles with copyable code snippets covering ASP.NET MVC 5 & REST API architecture, REST API design rules, zero-trust e-commerce pricing, and least-privilege SQL Server reporting views.
 - **Flagship live systems:**

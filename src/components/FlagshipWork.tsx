@@ -111,7 +111,7 @@ function FlagshipCard({ study }: { study: FlagshipCaseStudy }) {
               <span>{study.year}</span>
             </div>
 
-            <h3 className="mt-3 font-serif text-3xl font-normal tracking-[-0.02em] text-ink sm:text-[34px]">
+            <h3 className="mt-3 font-display text-2xl font-bold tracking-[-0.025em] text-ink sm:text-[30px]">
               <a
                 href={detailPath}
                 onClick={(event) => {
@@ -206,7 +206,7 @@ export function FlagshipWork() {
             <p className="font-mono text-[11.5px] tracking-[0.12em] text-accent uppercase">
               {t(uiCopy.flagship.eyebrow)}
             </p>
-            <h2 className="mt-3 font-serif text-3xl font-normal tracking-[-0.02em] text-ink sm:text-[40px] sm:leading-[1.12]">
+            <h2 className="mt-3 font-display text-3xl font-bold tracking-[-0.03em] text-ink sm:text-[38px] sm:leading-[1.12]">
               {t(uiCopy.flagship.title)}
             </h2>
             <p className="mt-4 text-[15px] leading-relaxed text-ink-soft">

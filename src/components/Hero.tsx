@@ -31,9 +31,9 @@ export function Hero() {
               <span className="pl-4.5 text-[11px] text-ink-soft/80">{t(site.availabilityMeta)}</span>
             </div>
 
-            <h1 className="mt-7 font-serif text-[clamp(2.35rem,5.2vw,4.35rem)] leading-[1.06] font-normal tracking-[-0.025em] text-ink">
+            <h1 className="mt-7 font-display text-[clamp(2.2rem,4.7vw,3.85rem)] leading-[1.08] font-bold tracking-[-0.035em] text-ink">
               {t(site.heroTitleStart)}{' '}
-              <em className="italic text-accent">{t(site.heroTitleEmphasis)}</em>
+              <span className="text-accent">{t(site.heroTitleEmphasis)}</span>
               {t(site.heroTitleEnd) ? ` ${t(site.heroTitleEnd)}` : ''}
             </h1>
 

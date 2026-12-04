@@ -20,7 +20,7 @@ export function Experience() {
           <p className="font-mono text-[11.5px] tracking-[0.12em] text-accent uppercase">
             {t(uiCopy.experience.eyebrow)}
           </p>
-          <h2 className="mt-3 font-serif text-3xl font-normal tracking-[-0.02em] text-ink sm:text-[38px] sm:leading-[1.12]">
+          <h2 className="mt-3 font-display text-3xl font-bold tracking-[-0.03em] text-ink sm:text-[36px] sm:leading-[1.12]">
             {t(uiCopy.experience.title)}
           </h2>
         </div>
@@ -41,7 +41,7 @@ export function Experience() {
               </div>
 
               <div>
-                <h3 className="font-serif text-2xl font-normal text-ink">
+                <h3 className="font-display text-xl font-semibold tracking-[-0.02em] text-ink sm:text-[22px]">
                   {entry.organization}
                 </h3>
                 <p className="mt-1 text-sm font-medium text-accent">{t(entry.role)}</p>
@@ -87,7 +87,7 @@ export function Experience() {
             </div>
 
             <div>
-              <h3 className="font-serif text-2xl font-normal text-ink">
+              <h3 className="font-display text-xl font-semibold tracking-[-0.02em] text-ink sm:text-[22px]">
                 {t(education.institution)}
               </h3>
               <p className="mt-1 text-sm font-medium text-ink-soft">{t(education.degree)}</p>

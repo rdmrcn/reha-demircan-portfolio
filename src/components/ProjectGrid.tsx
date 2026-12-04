@@ -89,7 +89,7 @@ export function ProjectGrid() {
             <p className="font-mono text-[11.5px] tracking-[0.12em] text-accent uppercase">
               {t(uiCopy.archive.eyebrow)}
             </p>
-            <h2 className="mt-3 font-serif text-3xl font-normal tracking-[-0.02em] text-ink sm:text-[38px] sm:leading-[1.12]">
+            <h2 className="mt-3 font-display text-3xl font-bold tracking-[-0.03em] text-ink sm:text-[36px] sm:leading-[1.12]">
               {t(uiCopy.archive.title)}
             </h2>
             <p className="mt-3 text-[15px] leading-relaxed text-ink-soft">
@@ -158,7 +158,7 @@ export function ProjectGrid() {
                     </span>
                     <span>{featuredSpotlight.year}</span>
                   </div>
-                  <h3 className="mt-2 font-serif text-2xl font-normal tracking-[-0.015em] text-ink sm:text-[28px]">
+                  <h3 className="mt-2 font-display text-2xl font-bold tracking-[-0.02em] text-ink sm:text-[26px]">
                     <a
                       href={`/projects/${featuredSpotlight.id}`}
                       onClick={(event) => {
@@ -243,7 +243,7 @@ export function ProjectGrid() {
                       </span>
                     ) : null}
 
-                    <h3 className="mt-2 font-serif text-[22px] font-normal tracking-[-0.015em] text-ink">
+                    <h3 className="mt-2 font-display text-[20px] font-semibold tracking-[-0.02em] text-ink">
                       <a
                         href={detailPath}
                         onClick={(event) => {

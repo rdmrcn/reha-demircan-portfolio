@@ -113,7 +113,7 @@ export function ProjectsPage() {
             <p className="font-mono text-[11.5px] tracking-[0.12em] text-accent uppercase">
               {t(pageCopy.eyebrow)}
             </p>
-            <h1 className="mt-3 font-serif text-4xl font-normal tracking-[-0.025em] text-ink sm:text-5xl">
+            <h1 className="mt-3 font-display text-4xl font-bold tracking-[-0.035em] text-ink sm:text-[46px]">
               {t(pageCopy.title)}
             </h1>
             <p className="mt-3.5 text-[15.5px] leading-relaxed text-ink-soft">
@@ -189,7 +189,7 @@ export function ProjectsPage() {
                     ) : null}
                   </div>
 
-                  <h2 className="mt-2.5 font-serif text-3xl font-normal tracking-[-0.02em] text-ink sm:text-[34px]">
+                  <h2 className="mt-2.5 font-display text-2xl font-bold tracking-[-0.025em] text-ink sm:text-[30px]">
                     <a
                       href={`/projects/${item.id}`}
                       onClick={(event) => {

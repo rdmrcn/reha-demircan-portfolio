@@ -34,7 +34,7 @@ export function ProjectDetailPage({ projectId }: { projectId: string }) {
     return (
       <section className="px-5 py-24 sm:px-8">
         <div className="mx-auto max-w-3xl text-center">
-          <h1 className="font-serif text-3xl text-ink">{t(detailCopy.notFoundTitle)}</h1>
+          <h1 className="font-display text-3xl font-bold text-ink">{t(detailCopy.notFoundTitle)}</h1>
           <p className="mt-3 text-sm text-ink-soft">{t(detailCopy.notFoundDesc)}</p>
           <a
             href="/projects"
@@ -113,7 +113,7 @@ export function ProjectDetailPage({ projectId }: { projectId: string }) {
             ) : null}
           </div>
 
-          <h1 className="mt-3 font-serif text-4xl leading-[1.08] font-normal tracking-[-0.025em] text-ink sm:text-5xl">
+          <h1 className="mt-3 font-display text-3xl leading-[1.08] font-bold tracking-[-0.035em] text-ink sm:text-[46px]">
             {item.title}
           </h1>
 
@@ -367,7 +367,7 @@ export function ProjectDetailPage({ projectId }: { projectId: string }) {
               <ArrowLeft size={13} />
               <span>{t(detailCopy.prevProject)}</span>
             </p>
-            <p className="mt-2 font-serif text-xl text-ink transition-colors group-hover:text-accent">
+            <p className="mt-2 font-display text-lg font-semibold tracking-[-0.015em] text-ink transition-colors group-hover:text-accent">
               {prevProject.title}
             </p>
           </a>
@@ -385,7 +385,7 @@ export function ProjectDetailPage({ projectId }: { projectId: string }) {
               <span>{t(detailCopy.nextProject)}</span>
               <ArrowRight size={13} />
             </p>
-            <p className="mt-2 font-serif text-xl text-ink transition-colors group-hover:text-accent">
+            <p className="mt-2 font-display text-lg font-semibold tracking-[-0.015em] text-ink transition-colors group-hover:text-accent">
               {nextProject.title}
             </p>
           </a>

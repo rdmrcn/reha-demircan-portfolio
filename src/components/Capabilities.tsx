@@ -15,7 +15,7 @@ export function Capabilities() {
             <p className="font-mono text-[11.5px] tracking-[0.12em] text-accent uppercase">
               {t(uiCopy.capabilities.eyebrow)}
             </p>
-            <h2 className="mt-3 font-serif text-3xl font-normal tracking-[-0.02em] text-ink sm:text-[38px] sm:leading-[1.12]">
+            <h2 className="mt-3 font-display text-3xl font-bold tracking-[-0.03em] text-ink sm:text-[36px] sm:leading-[1.12]">
               {t(uiCopy.capabilities.title)}
             </h2>
             <p className="mt-3 text-[15px] leading-relaxed text-ink-soft">
@@ -42,7 +42,7 @@ export function Capabilities() {
               className="flex flex-col rounded-xl border border-rule bg-sheet p-6 sm:p-7"
             >
               <div className="flex items-baseline justify-between gap-3">
-                <h3 className="font-serif text-2xl font-normal text-ink">
+                <h3 className="font-display text-xl font-semibold tracking-[-0.02em] text-ink">
                   {t(group.title)}
                 </h3>
                 <span className="font-mono text-xs text-muted">{group.index}</span>

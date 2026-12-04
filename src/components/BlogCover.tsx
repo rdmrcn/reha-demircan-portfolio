@@ -60,8 +60,8 @@ export function BlogCover({
             {post.cover.eyebrow}
           </p>
           <p
-            className={`mt-2.5 font-serif leading-[1.12] font-normal tracking-[-0.02em] text-[#f6f4ef] ${
-              compact ? 'text-[22px] sm:text-2xl' : 'text-3xl sm:text-[38px]'
+            className={`mt-2.5 font-display leading-[1.14] font-bold tracking-[-0.025em] text-[#f6f4ef] ${
+              compact ? 'text-[20px] sm:text-[22px]' : 'text-3xl sm:text-[34px]'
             }`}
           >
             {t(post.cover.headline)}
