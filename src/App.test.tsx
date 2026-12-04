@@ -100,7 +100,7 @@ describe('Portfolio application', () => {
     expect(screen.queryByText('Dec 2024')).not.toBeInTheDocument()
   })
 
-  it('filters archive projects immediately with valid images and internship badges', async () => {
+  it('filters archive projects across Mobile, Game Dev, Frontend & Web, and Other Projects', async () => {
     const user = userEvent.setup()
     renderPortfolio('/')
 
@@ -108,15 +108,21 @@ describe('Portfolio application', () => {
       name: /filter projects by engineering track/i,
     })
 
-    await user.click(within(tablist).getByRole('tab', { name: /mobile/i }))
+    await user.click(within(tablist).getByRole('tab', { name: /^mobile/i }))
     expect(screen.getByRole('heading', { name: 'Coffee Hawai' })).toBeInTheDocument()
-    expect(screen.getByRole('heading', { name: 'Match Blast' })).toBeInTheDocument()
     expect(screen.queryByRole('heading', { name: 'Financial CRM' })).not.toBeInTheDocument()
-
     expect(screen.getByAltText(/coffee hawai mobile home screen/i)).toHaveAttribute(
       'src',
       '/projects/coffee-hawai.png',
     )
+
+    await user.click(within(tablist).getByRole('tab', { name: /game dev/i }))
+    expect(screen.getByRole('heading', { name: 'B.L.I.T.' })).toBeInTheDocument()
+    expect(screen.getAllByText('In Works').length).toBeGreaterThanOrEqual(1)
+    expect(screen.getByRole('heading', { name: 'THE LAST LAMB' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'ECHOES OF THE WOOD' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Match Blast' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Screw Layer Game' })).toBeInTheDocument()
     expect(screen.getByAltText(/match blast mobile puzzle grid/i)).toHaveAttribute(
       'src',
       '/projects/match-blast.png',
@@ -125,7 +131,12 @@ describe('Portfolio application', () => {
     await user.click(within(tablist).getByRole('tab', { name: /frontend & web/i }))
     expect(screen.getByRole('heading', { name: 'Legendary Gears' })).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'TaskFlow' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Simple Weather App' })).toBeInTheDocument()
     expect(screen.getAllByText('Internship · Software Persona')).toHaveLength(2)
+
+    await user.click(within(tablist).getByRole('tab', { name: /other projects/i }))
+    expect(screen.getByRole('heading', { name: 'Face Tracker with AI' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Stock Checker with Python' })).toBeInTheDocument()
   })
 
   it('navigates to dedicated project pages for both flagship and archive projects', async () => {

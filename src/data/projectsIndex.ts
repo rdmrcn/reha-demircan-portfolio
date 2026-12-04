@@ -18,12 +18,15 @@ export type UnifiedProject =
       presentation: 'browser'
       domainLabel: LocalizedText
       originBadge?: LocalizedText
+      statusPulse?: LocalizedText
+      cardMeta?: ProjectItem['cardMeta']
       subtitle: LocalizedText
       problem: LocalizedText
       solution: LocalizedText
       stack: string[]
-      github: string
+      github?: string
       liveDemo: string
+      liveLabel?: LocalizedText
       images: ProjectScreenshot[]
       study: FlagshipCaseStudy
     }
@@ -36,12 +39,15 @@ export type UnifiedProject =
       presentation: ProjectItem['presentation']
       domainLabel: LocalizedText
       originBadge?: LocalizedText
+      statusPulse?: LocalizedText
+      cardMeta?: ProjectItem['cardMeta']
       subtitle: LocalizedText
       problem: LocalizedText
       solution: LocalizedText
       stack: string[]
-      github: string
+      github?: string
       liveDemo?: string
+      liveLabel?: LocalizedText
       images: ProjectScreenshot[]
       project: ProjectItem
     }
@@ -74,12 +80,15 @@ export const allProjects: UnifiedProject[] = [
     presentation: project.presentation,
     domainLabel: project.originBadge ?? { en: 'Engineering Project', tr: 'Mühendislik Projesi' },
     originBadge: project.originBadge,
+    statusPulse: project.statusPulse,
+    cardMeta: project.cardMeta,
     subtitle: project.tagline,
     problem: project.description,
     solution: project.architectureNote,
     stack: project.stack,
     github: project.github,
     liveDemo: project.liveDemo,
+    liveLabel: project.liveLabel,
     images: project.images,
     project,
   })),

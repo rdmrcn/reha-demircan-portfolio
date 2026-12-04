@@ -6,6 +6,7 @@ import { useLocale } from '../lib/locale-context'
 import { useRouter } from '../lib/router-context'
 import { FathomDiagram } from '../components/FathomDiagram'
 import { GitHubIcon } from '../components/icons'
+import { ProjectCardVisual } from '../components/ProjectCardVisual'
 
 const detailCopy = {
   backProjects: { en: 'Back to Projects', tr: 'Projelere dön' },
@@ -85,19 +86,21 @@ export function ProjectDetailPage({ projectId }: { projectId: string }) {
                 rel="noreferrer"
                 className="inline-flex items-center gap-1.5 rounded-md bg-ink px-4 py-2 text-xs font-medium text-paper transition-colors hover:bg-ink-soft"
               >
-                <span>{t(uiCopy.flagship.liveDemo)}</span>
+                <span>{item.liveLabel ? t(item.liveLabel) : t(uiCopy.flagship.liveDemo)}</span>
                 <ArrowUpRight size={13} />
               </a>
             ) : null}
-            <a
-              href={item.github}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-md border border-rule-strong bg-sheet px-4 py-2 text-xs font-medium text-ink transition-colors hover:border-ink"
-            >
-              <GitHubIcon size={13} />
-              <span>{t(uiCopy.flagship.sourceCode)}</span>
-            </a>
+            {item.github ? (
+              <a
+                href={item.github}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-md border border-rule-strong bg-sheet px-4 py-2 text-xs font-medium text-ink transition-colors hover:border-ink"
+              >
+                <GitHubIcon size={13} />
+                <span>{t(uiCopy.flagship.sourceCode)}</span>
+              </a>
+            ) : null}
           </div>
         </div>
 
@@ -106,6 +109,12 @@ export function ProjectDetailPage({ projectId }: { projectId: string }) {
             <span>{t(categoryLabels[item.category])}</span>
             <span aria-hidden="true">·</span>
             <span>{item.year}</span>
+            {item.statusPulse ? (
+              <span className="inline-flex items-center gap-1.5 rounded border border-status/30 bg-status/10 px-2.5 py-0.5 text-[10.5px] font-medium tracking-normal text-status normal-case">
+                <span className="size-1.5 animate-pulse rounded-full bg-status" />
+                {t(item.statusPulse)}
+              </span>
+            ) : null}
             {item.originBadge ? (
               <span className="rounded border border-accent/25 bg-accent-soft px-2.5 py-0.5 text-[10.5px] font-medium tracking-normal text-accent normal-case">
                 {t(item.originBadge)}
@@ -225,9 +234,13 @@ export function ProjectDetailPage({ projectId }: { projectId: string }) {
                 ) : null}
               </div>
             </div>
-          ) : (
+          ) : item.presentation === 'architecture' ? (
             <div className="overflow-hidden rounded-xl border border-rule">
               <FathomDiagram />
+            </div>
+          ) : (
+            <div className="overflow-hidden rounded-xl border border-rule">
+              <ProjectCardVisual project={item} expanded />
             </div>
           )}
         </div>

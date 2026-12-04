@@ -11,13 +11,23 @@ import { useLocale } from '../lib/locale-context'
 import { useRouter } from '../lib/router-context'
 import { FathomDiagram } from './FathomDiagram'
 import { GitHubIcon } from './icons'
+import { ProjectCardVisual } from './ProjectCardVisual'
 
 function ProjectVisual({ project }: { project: ProjectItem }) {
   const { t } = useLocale()
   const cover = project.images[0]
 
-  if (project.presentation === 'architecture' || !cover) {
+  if (project.presentation === 'architecture') {
     return <FathomDiagram />
+  }
+
+  if (
+    project.presentation === 'wip-card' ||
+    project.presentation === 'game-card' ||
+    project.presentation === 'code-card' ||
+    !cover
+  ) {
+    return <ProjectCardVisual project={project} />
   }
 
   if (project.presentation === 'mobile') {
@@ -52,12 +62,14 @@ export function ProjectGrid() {
   const { navigate } = useRouter()
   const [filter, setFilter] = useState<ProjectFilter>('all')
 
-  const counts = useMemo(
+  const counts = useMemo<Record<ProjectFilter, number>>(
     () => ({
       all: archiveProjects.length,
       frontend: archiveProjects.filter((p) => p.category === 'frontend').length,
       fullstack: archiveProjects.filter((p) => p.category === 'fullstack').length,
       mobile: archiveProjects.filter((p) => p.category === 'mobile').length,
+      gamedev: archiveProjects.filter((p) => p.category === 'gamedev').length,
+      other: archiveProjects.filter((p) => p.category === 'other').length,
     }),
     [],
   )
@@ -84,7 +96,7 @@ export function ProjectGrid() {
   return (
     <section id="projects" className="scroll-mt-20 border-b border-rule px-5 py-20 sm:px-8 sm:py-24">
       <div className="mx-auto max-w-6xl">
-        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+        <div className="flex flex-col gap-6">
           <div className="max-w-2xl">
             <p className="font-mono text-[11.5px] tracking-[0.12em] text-accent uppercase">
               {t(uiCopy.archive.eyebrow)}
@@ -100,7 +112,7 @@ export function ProjectGrid() {
           <div
             role="tablist"
             aria-label={t(uiCopy.archive.filterAria)}
-            className="inline-flex flex-wrap gap-1.5 rounded-lg border border-rule bg-sheet p-1"
+            className="inline-flex w-fit flex-wrap gap-1.5 rounded-lg border border-rule bg-sheet p-1"
           >
             {uiCopy.archive.filters.map((item) => {
               const active = filter === item.id
@@ -197,15 +209,17 @@ export function ProjectGrid() {
                     <span>{t(uiCopy.archive.details)}</span>
                     <ArrowRight size={13} />
                   </a>
-                  <a
-                    href={featuredSpotlight.github}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-md border border-rule px-3 py-1.5 text-xs font-medium text-ink-soft transition-colors hover:border-ink hover:text-ink"
-                  >
-                    <GitHubIcon size={13} />
-                    GitHub
-                  </a>
+                  {featuredSpotlight.github ? (
+                    <a
+                      href={featuredSpotlight.github}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1.5 rounded-md border border-rule px-3 py-1.5 text-xs font-medium text-ink-soft transition-colors hover:border-ink hover:text-ink"
+                    >
+                      <GitHubIcon size={13} />
+                      GitHub
+                    </a>
+                  ) : null}
                 </div>
               </div>
             </article>
@@ -237,11 +251,19 @@ export function ProjectGrid() {
                       <span>{project.year}</span>
                     </div>
 
-                    {project.originBadge ? (
-                      <span className="mt-2 inline-flex w-fit items-center rounded border border-accent/25 bg-accent-soft px-2 py-0.5 font-mono text-[10px] font-medium text-accent">
-                        {t(project.originBadge)}
-                      </span>
-                    ) : null}
+                    <div className="mt-2 flex flex-wrap items-center gap-1.5">
+                      {project.statusPulse ? (
+                        <span className="inline-flex items-center gap-1.5 rounded border border-status/30 bg-status/10 px-2 py-0.5 font-mono text-[10px] font-medium text-status">
+                          <span className="size-1.5 animate-pulse rounded-full bg-status" />
+                          {t(project.statusPulse)}
+                        </span>
+                      ) : null}
+                      {project.originBadge ? (
+                        <span className="inline-flex w-fit items-center rounded border border-accent/25 bg-accent-soft px-2 py-0.5 font-mono text-[10px] font-medium text-accent">
+                          {t(project.originBadge)}
+                        </span>
+                      ) : null}
+                    </div>
 
                     <h3 className="mt-2 font-display text-[20px] font-semibold tracking-[-0.02em] text-ink">
                       <a
@@ -292,19 +314,21 @@ export function ProjectGrid() {
                             rel="noreferrer"
                             className="inline-flex items-center gap-1 rounded-md border border-rule px-2.5 py-1 text-xs font-medium text-ink transition-colors hover:border-ink"
                           >
-                            {t(uiCopy.archive.liveBadge)}
+                            {project.liveLabel ? t(project.liveLabel) : t(uiCopy.archive.liveBadge)}
                             <ArrowUpRight size={12} />
                           </a>
                         ) : null}
-                        <a
-                          href={project.github}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="inline-flex items-center gap-1.5 rounded-md border border-rule px-2.5 py-1 text-xs font-medium text-ink-soft transition-colors hover:border-ink hover:text-ink"
-                        >
-                          <GitHubIcon size={12} />
-                          GitHub
-                        </a>
+                        {project.github ? (
+                          <a
+                            href={project.github}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="inline-flex items-center gap-1.5 rounded-md border border-rule px-2.5 py-1 text-xs font-medium text-ink-soft transition-colors hover:border-ink hover:text-ink"
+                          >
+                            <GitHubIcon size={12} />
+                            GitHub
+                          </a>
+                        ) : null}
                       </div>
                     </div>
                   </div>

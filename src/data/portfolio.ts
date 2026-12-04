@@ -1,6 +1,6 @@
 import type { LocalizedText } from '../lib/locale-context'
 
-export type ProjectCategory = 'frontend' | 'fullstack' | 'mobile'
+export type ProjectCategory = 'frontend' | 'fullstack' | 'mobile' | 'gamedev' | 'other'
 export type ProjectFilter = 'all' | ProjectCategory
 
 export type ProjectScreenshot = {
@@ -42,14 +42,29 @@ export type ProjectItem = {
   title: string
   year: string
   category: ProjectCategory
-  presentation: 'browser' | 'mobile' | 'desktop' | 'architecture'
+  presentation:
+    | 'browser'
+    | 'mobile'
+    | 'desktop'
+    | 'architecture'
+    | 'game-card'
+    | 'wip-card'
+    | 'code-card'
   originBadge?: LocalizedText
+  statusPulse?: LocalizedText
+  cardMeta?: {
+    eyebrow: LocalizedText
+    subtitle: LocalizedText
+    accent: 'terracotta' | 'emerald' | 'amber' | 'slate'
+    snippet?: string[]
+  }
   tagline: LocalizedText
   description: LocalizedText
   architectureNote: LocalizedText
   stack: string[]
-  github: string
+  github?: string
   liveDemo?: string
+  liveLabel?: LocalizedText
   images: ProjectScreenshot[]
 }
 
@@ -77,7 +92,9 @@ export type CapabilityGroup = {
 export const categoryLabels: Record<ProjectCategory, LocalizedText> = {
   frontend: { en: 'Frontend & Web', tr: 'Frontend & Web' },
   fullstack: { en: 'Full-Stack & SQL', tr: 'Full-Stack & SQL' },
-  mobile: { en: 'Mobile & Game', tr: 'Mobil & Oyun' },
+  mobile: { en: 'Mobile', tr: 'Mobil' },
+  gamedev: { en: 'Game Dev', tr: 'Oyun Projeleri' },
+  other: { en: 'Other Projects', tr: 'Diğer Projeler' },
 }
 
 export const site = {
@@ -225,8 +242,8 @@ export const uiCopy = {
       tr: 'Full-stack, mobil ve veri tabanı projeleri.',
     },
     description: {
-      en: 'Additional systems built across React, Node/Express, SQL Server, Flutter, C#/.NET, and Unity. Select any card to inspect screens and architectural notes.',
-      tr: 'React, Node/Express, SQL Server, Flutter, C#/.NET ve Unity ile geliştirilmiş diğer projeler. Ekran görüntüleri ve mimari detaylar için herhangi bir projeyi açabilirsiniz.',
+      en: 'Systems across React, Node/Express, SQL Server, Flutter, C#/.NET, Unity games, and Python automation. Select any card to open its dedicated project page.',
+      tr: 'React, Node/Express, SQL Server, Flutter, C#/.NET, Unity oyunları ve Python projeleri. Detay sayfasını açmak için herhangi bir karta tıklayabilirsiniz.',
     },
     filterAria: {
       en: 'Filter projects by engineering track',
@@ -236,7 +253,9 @@ export const uiCopy = {
       { id: 'all' as ProjectFilter, label: { en: 'All work', tr: 'Tümü' } },
       { id: 'frontend' as ProjectFilter, label: { en: 'Frontend & Web', tr: 'Frontend & Web' } },
       { id: 'fullstack' as ProjectFilter, label: { en: 'Full-Stack & SQL', tr: 'Full-Stack & SQL' } },
-      { id: 'mobile' as ProjectFilter, label: { en: 'Mobile & Game', tr: 'Mobil & Oyun' } },
+      { id: 'mobile' as ProjectFilter, label: { en: 'Mobile', tr: 'Mobil' } },
+      { id: 'gamedev' as ProjectFilter, label: { en: 'Game Dev', tr: 'Oyun Projeleri' } },
+      { id: 'other' as ProjectFilter, label: { en: 'Other Projects', tr: 'Diğer Projeler' } },
     ],
     details: { en: 'Details', tr: 'Detaylar' },
     liveBadge: { en: 'Live', tr: 'Canlı' },
@@ -824,12 +843,107 @@ export const archiveProjects: ProjectItem[] = [
     ],
   },
   {
+    id: 'blit-game',
+    title: 'B.L.I.T.',
+    year: '2026',
+    category: 'gamedev',
+    presentation: 'wip-card',
+    originBadge: { en: 'Active Development', tr: 'Aktif Geliştirme' },
+    statusPulse: { en: 'In Works', tr: 'Geliştiriliyor' },
+    cardMeta: {
+      eyebrow: { en: 'Upcoming Title · Active Dev', tr: 'Yeni Oyun · Aktif Geliştirme' },
+      subtitle: {
+        en: 'Original game project currently in active development. Gameplay systems and build milestones coming soon.',
+        tr: 'Aktif olarak geliştirilmekte olan özgün oyun projesi. Oynanış sistemleri ve geliştirme kayıtları yakında paylaşılacak.',
+      },
+      accent: 'emerald',
+    },
+    tagline: {
+      en: 'In Works — original game project currently in active development.',
+      tr: 'Geliştiriliyor — şu an aktif geliştirme aşamasındaki yeni oyun projem.',
+    },
+    description: {
+      en: 'B.L.I.T. is an unannounced original game project currently in active development. Focusing on responsive core gameplay loops, atmospheric presentation, and clean system architecture.',
+      tr: 'B.L.I.T., şu an aktif olarak geliştirdiğim özgün bir oyun projesidir. Akıcı çekirdek oynanış döngüsü, güçlü atmosfer ve temiz sistem mimarisi üzerine inşa ediliyor.',
+    },
+    architectureNote: {
+      en: 'Status: In Works. Core gameplay architecture, level flow, and visual assets are currently under active iteration.',
+      tr: 'Durum: Geliştiriliyor (In Works). Çekirdek oynanış mimarisi, seviye akışı ve görsel varlıklar aktif olarak geliştirilmektedir.',
+    },
+    stack: ['Game Dev', 'C#', 'Active Development'],
+    images: [],
+  },
+  {
+    id: 'the-last-lamb',
+    title: 'THE LAST LAMB',
+    year: '2026',
+    category: 'gamedev',
+    presentation: 'game-card',
+    originBadge: { en: 'Released · itch.io', tr: 'Yayında · itch.io' },
+    cardMeta: {
+      eyebrow: { en: 'Windows · PSX Psychological Horror', tr: 'Windows · PSX Psikolojik Korku' },
+      subtitle: {
+        en: '1987 Nebraska rural farm survival horror with daily routines, mystery investigation, and three distinct endings.',
+        tr: '1987 Nebraska çiftliğinde geçen, günlük rutinler, gizem araştırması ve üç farklı sona sahip PSX tarzı korku oyunu.',
+      },
+      accent: 'terracotta',
+    },
+    tagline: {
+      en: 'Released PSX-style first-person psychological & survival horror set on a 1987 Nebraska farm with three endings.',
+      tr: '1987 Nebraska’da bir çiftlikte geçen, 3 farklı sona sahip yayınlanmış PSX tarzı birinci şahıs psikolojik korku oyunu.',
+    },
+    description: {
+      en: 'First-person psychological and survival horror game published on itch.io for Windows (~1.5 hours). Blends everyday rural farm routines (tending animals, chopping wood, fishing, family life) with investigating missing local farmers, unsettling encounters, and branching choices leading to three endings. Built without generative AI.',
+      tr: 'Windows için itch.io’da yayınlanan birinci şahıs psikolojik ve hayatta kalma korku oyunu (~1,5 saat). Günlük çiftlik işlerini (hayvan bakımı, odun kesme, balık tutma) kayıp çiftçilerin gizemi, gerilimli karşılaşmalar ve üç farklı sona uzanan oyuncu kararlarıyla birleştirir.',
+    },
+    architectureNote: {
+      en: 'Event-driven day/task progression, branching ending state machine, atmospheric PSX low-poly rendering, and ongoing post-release updates.',
+      tr: 'Olay tabanlı gün/görev ilerleyişi, dallanan son durum makinesi (state machine), atmosferik PSX düşük poligonlu görsel stil ve sürekli güncelleme desteği.',
+    },
+    stack: ['Game Dev', 'PSX Retro', 'Psychological Horror', 'Windows', 'itch.io'],
+    liveDemo: 'https://rehadmrcn.itch.io/thelastlamb',
+    liveLabel: { en: 'itch.io', tr: 'itch.io' },
+    images: [],
+  },
+  {
+    id: 'echoes-of-the-wood',
+    title: 'ECHOES OF THE WOOD',
+    year: '2026',
+    category: 'gamedev',
+    presentation: 'game-card',
+    originBadge: { en: '24h Challenge Demo · itch.io', tr: '24 Saat Demo · itch.io' },
+    cardMeta: {
+      eyebrow: { en: 'Horror Escape · 24h Game Challenge', tr: 'Korku Kaçış · 24 Saatlik Challenge' },
+      subtitle: {
+        en: 'Forest survival escape demo built in 24 hours: explore, locate key items, and escape a mysterious killer.',
+        tr: '24 saatte geliştirilen orman kaçış korku demosu: çevreyi keşfet, gerekli eşyaları bul ve hayatta kal.',
+      },
+      accent: 'amber',
+    },
+    tagline: {
+      en: 'Forest horror escape demo built in a 24-hour game challenge—explore the woods, find items, and survive.',
+      tr: '24 saatlik korku oyunu challenge’ı kapsamında geliştirilen orman kaçış ve keşif demosu.',
+    },
+    description: {
+      en: 'Published horror escape demo created for a 24-hour horror game challenge. After falling behind your friends in the woods and being captured by a mysterious killer, you must explore the environment, gather key items, and find your escape route.',
+      tr: '24 saatlik korku oyunu yarışması için geliştirilip itch.io’da yayınlanan kaçış demosu. Ormanda arkadaşlarından geri kalıp gizemli bir katil tarafından kaçırıldıktan sonra çevreyi araştırıp gerekli eşyaları toplayarak çıkış yolunu bulmaya çalışırsın.',
+    },
+    architectureNote: {
+      en: 'Rapid 24-hour prototyping loop covering first-person movement, interactive item pickups, trigger zones, and atmospheric horror pacing.',
+      tr: '24 saatlik hızlı prototipleme süreci: birinci şahıs hareket sistemi, etkileşimli eşya toplama, tetikleyici bölgeler ve gerilim akışı.',
+    },
+    stack: ['Game Dev', 'Horror Escape', '24h Game Jam', 'itch.io'],
+    liveDemo: 'https://rehadmrcn.itch.io/echoes-of-the-wood',
+    liveLabel: { en: 'itch.io', tr: 'itch.io' },
+    images: [],
+  },
+  {
     id: 'match-blast',
     title: 'Match Blast',
     year: '2026',
-    category: 'mobile',
+    category: 'gamedev',
     presentation: 'mobile',
-    originBadge: { en: 'Studio Technical Case', tr: 'Stüdyo Teknik Case' },
+    originBadge: { en: 'Unity Mobile · Studio Case', tr: 'Unity Mobil · Stüdyo Case' },
     tagline: {
       en: 'Mobile collapse/blast puzzle game prototype built in Unity & C# as a studio technical case study.',
       tr: 'Bir oyun stüdyosu teknik case çalışması olarak Unity ve C# ile geliştirilen mobil puzzle oyunu prototipi.',
@@ -842,7 +956,7 @@ export const archiveProjects: ProjectItem[] = [
       en: 'Grid flood-fill cluster detection, deterministic gravity refill loop, and decoupled score/move state controllers in C#.',
       tr: 'C# ile flood-fill grup tespiti, deterministik yerçekimi doldurma döngüsü ve ayrıştırılmış skor/hamle durum yöneticisi.',
     },
-    stack: ['Unity', 'C#', 'Mobile', 'Algorithms'],
+    stack: ['Unity', 'C#', 'Unity Mobile', 'Algorithms'],
     github: 'https://github.com/rdmrcn/Match-Game-Unity-Project',
     images: [
       {
@@ -851,6 +965,139 @@ export const archiveProjects: ProjectItem[] = [
         alt: { en: 'Match Blast mobile puzzle grid built in Unity', tr: 'Unity ile geliştirilen Match Blast mobil bulmaca tahtası' },
       },
     ],
+  },
+  {
+    id: 'screw-layer-game',
+    title: 'Screw Layer Game',
+    year: '2026',
+    category: 'gamedev',
+    presentation: 'game-card',
+    originBadge: { en: 'Unity Mobile', tr: 'Unity Mobil' },
+    cardMeta: {
+      eyebrow: { en: 'Unity Mobile · Puzzle Mechanics', tr: 'Unity Mobil · Bulmaca Mekaniği' },
+      subtitle: {
+        en: 'Layered screw-and-plate puzzle game prototype engineered in Unity & C# with touch physics and stage progression.',
+        tr: 'Unity ve C# ile geliştirilen katmanlı vida/plaka sökme bulmaca oyunu prototipi; dokunmatik fizik ve bölüm akışı.',
+      },
+      accent: 'slate',
+    },
+    tagline: {
+      en: 'Unity Mobile puzzle game featuring layered plate physics, ordered screw extraction, and touch controls.',
+      tr: 'Katmanlı plaka fiziği, sıralı vida sökme mantığı ve dokunmatik kontrollere sahip Unity Mobil bulmaca oyunu.',
+    },
+    description: {
+      en: 'Mobile puzzle game developed in Unity and C# centered around multi-layered mechanical boards. Players strategically unscrew pins in valid order to release overlapping plates without jamming slots.',
+      tr: 'Çok katmanlı mekanik tahtalar etrafında tasarlanan Unity ve C# mobil bulmaca oyunu. Oyuncular slotları kilitlemeden üst üste binen plakaları serbest bırakmak için vidaları doğru sırayla söker.',
+    },
+    architectureNote: {
+      en: '2D rigidbody/joint plate physics, layer-collision masks, slot state validation, and modular level configuration in Unity C#.',
+      tr: 'Unity C# ile 2D fizik/eklem tabanlı plaka mekaniği, katman çarpışma maskeleri, slot durum doğrulaması ve modüler seviye yapısı.',
+    },
+    stack: ['Unity', 'C#', 'Unity Mobile', '2D Physics'],
+    images: [],
+  },
+  {
+    id: 'simple-weather-app',
+    title: 'Simple Weather App',
+    year: '2025',
+    category: 'frontend',
+    presentation: 'browser',
+    tagline: {
+      en: 'Lightweight Node.js & Handlebars web application for searching live city weather conditions.',
+      tr: 'Şehir bazlı anlık hava durumu araması sunan sade Node.js ve Handlebars web uygulaması.',
+    },
+    description: {
+      en: 'Web application built with Node.js, JavaScript, Handlebars templates/partials, and responsive CSS3. Enables quick global city weather queries with clean routing across Home and About views.',
+      tr: 'Node.js, JavaScript, Handlebars şablonları ve responsive CSS3 ile geliştirilen hava durumu web uygulaması. Dünya genelinde şehir araması ve sade sayfa yönlendirmesi sunar.',
+    },
+    architectureNote: {
+      en: 'Express/Node routing with reusable Handlebars partials (templates/), modular utility scripts (src/utils/), and static public assets.',
+      tr: 'Yeniden kullanılabilir Handlebars parçaları (templates/), modüler yardımcı fonksiyonlar (src/utils/) ve statik varlıklarla temiz Node.js yapısı.',
+    },
+    stack: ['JavaScript', 'Node.js', 'Handlebars', 'CSS3'],
+    github: 'https://github.com/rdmrcn/Simple-Weather-App-',
+    images: [
+      {
+        src: '/projects/weather.png',
+        label: { en: 'City Search UI', tr: 'Şehir Arama Arayüzü' },
+        alt: { en: 'Simple Weather App city search web interface', tr: 'Simple Weather App şehir arama web arayüzü' },
+      },
+    ],
+  },
+  {
+    id: 'face-tracker-ai',
+    title: 'Face Tracker with AI',
+    year: '2025',
+    category: 'other',
+    presentation: 'code-card',
+    originBadge: { en: 'Python · Computer Vision', tr: 'Python · Görüntü İşleme' },
+    cardMeta: {
+      eyebrow: { en: 'Python · OpenCV Computer Vision', tr: 'Python · OpenCV Görüntü İşleme' },
+      subtitle: {
+        en: 'Real-time webcam face detection using Haar Cascade Classifier',
+        tr: 'Haar Cascade sınıflandırıcı ile gerçek zamanlı yüz tespiti',
+      },
+      accent: 'slate',
+      snippet: [
+        'face_cascade = cv2.CascadeClassifier(',
+        '  "haarcascade_frontalface_default.xml"',
+        ')',
+        'gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)',
+        'faces = face_cascade.detectMultiScale(gray, 1.1, 4)',
+      ],
+    },
+    tagline: {
+      en: 'Real-time webcam face detection and bounding-box tracking built in Python with OpenCV Haar Cascades.',
+      tr: 'Python ve OpenCV Haar Cascade sınıflandırıcısıyla geliştirilen gerçek zamanlı kamera yüz takip uygulaması.',
+    },
+    description: {
+      en: 'Computer vision application in Python using OpenCV and a pre-trained Haar Cascade classifier (haarcascade_frontalface_default.xml) to convert live webcam frames to grayscale and highlight detected faces in real time.',
+      tr: 'OpenCV ve önceden eğitilmiş Haar Cascade sınıflandırıcısı (haarcascade_frontalface_default.xml) kullanarak canlı kamera görüntüsünde yüzleri gerçek zamanlı tespit edip çerçeveleyen Python uygulaması.',
+    },
+    architectureNote: {
+      en: 'Continuous cv2.VideoCapture frame loop with grayscale preprocessing, multi-scale cascade detection, and clean keyboard exit handling.',
+      tr: 'cv2.VideoCapture kare döngüsü, gri tonlama ön işleme, çok ölçekli cascade tespiti ve temiz kaynak serbest bırakma akışı.',
+    },
+    stack: ['Python', 'OpenCV', 'Computer Vision', 'Haar Cascade'],
+    github: 'https://github.com/rdmrcn/Face-Tracker-with-AI',
+    images: [],
+  },
+  {
+    id: 'stock-checker-python',
+    title: 'Stock Checker with Python',
+    year: '2025',
+    category: 'other',
+    presentation: 'code-card',
+    originBadge: { en: 'Python · Market Data CLI', tr: 'Python · Borsa Veri CLI' },
+    cardMeta: {
+      eyebrow: { en: 'Python · yfinance Market CLI', tr: 'Python · yfinance Borsa CLI' },
+      subtitle: {
+        en: 'Fetch latest daily ticker prices (MSFT, AAPL, TSLA) from terminal',
+        tr: 'Terminalden anlık hisse fiyatlarını (MSFT, AAPL, TSLA) sorgulama',
+      },
+      accent: 'emerald',
+      snippet: [
+        'import yfinance as yf',
+        'ticker = input("Stock symbol (e.g. MSFT): ").upper()',
+        'hist = yf.Ticker(ticker).history(period="1d")',
+        'print(f"{ticker}: ${hist[\'Close\'].iloc[-1]:.2f}")',
+      ],
+    },
+    tagline: {
+      en: 'Python CLI utility fetching live daily stock market prices by ticker symbol via yfinance.',
+      tr: 'yfinance kütüphanesiyle hisse koduna göre güncel piyasa fiyatlarını çeken Python CLI aracı.',
+    },
+    description: {
+      en: 'Lightweight Python market utility that accepts any stock ticker symbol (such as MSFT, AAPL, or TSLA) and retrieves the latest daily closing/market price via the yfinance API.',
+      tr: 'Kullanıcıdan hisse sembolü (ör. MSFT, AAPL, TSLA) alarak yfinance API üzerinden en güncel günlük hisse fiyatını getiren hafif Python terminal aracı.',
+    },
+    architectureNote: {
+      en: 'Interactive CLI prompt wrapping yfinance Ticker history queries for single-day market price lookups.',
+      tr: 'Tek günlük piyasa fiyatı sorguları için yfinance Ticker geçmiş API’sini saran etkileşimli CLI akışı.',
+    },
+    stack: ['Python', 'yfinance', 'CLI', 'Market Data'],
+    github: 'https://github.com/rdmrcn/Stock-Checker-with-Python',
+    images: [],
   },
 ]
 
