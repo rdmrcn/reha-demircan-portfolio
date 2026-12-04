@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { BlogPreview } from './components/BlogPreview'
 import { Capabilities } from './components/Capabilities'
 import { Contact } from './components/Contact'
@@ -8,7 +8,9 @@ import { Footer } from './components/Footer'
 import { Hero } from './components/Hero'
 import { Navbar } from './components/Navbar'
 import { ProjectGrid } from './components/ProjectGrid'
+import { RoleTracks } from './components/RoleTracks'
 import { getBlogPostBySlug } from './data/blog'
+import { uiCopy } from './data/portfolio'
 import { getProjectById } from './data/projectsIndex'
 import { useLocale } from './lib/locale-context'
 import { useRouter } from './lib/router-context'
@@ -20,6 +22,7 @@ import { ProjectsPage } from './pages/ProjectsPage'
 export default function App() {
   const { pathname } = useRouter()
   const { t } = useLocale()
+  const [contactTopic, setContactTopic] = useState<string>(uiCopy.contact.topics[0].id)
 
   const projectMatch = pathname.startsWith('/projects/')
     ? pathname.slice('/projects/'.length)
@@ -65,12 +68,13 @@ export default function App() {
         ) : (
           <>
             <Hero />
+            <RoleTracks onSelectTopic={setContactTopic} />
             <FlagshipWork />
             <ProjectGrid />
             <BlogPreview />
             <Experience />
             <Capabilities />
-            <Contact />
+            <Contact selectedTopic={contactTopic} onTopicChange={setContactTopic} />
           </>
         )}
       </main>

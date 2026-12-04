@@ -34,7 +34,7 @@ describe('Portfolio application', () => {
     expect(
       screen.getByRole('heading', {
         level: 1,
-        name: /software engineer building production-minded web & mobile products/i,
+        name: /software engineer building production-minded web, mobile & game products/i,
       }),
     ).toBeInTheDocument()
 
@@ -43,6 +43,27 @@ describe('Portfolio application', () => {
     for (const link of cvLinks) {
       expect(link).toHaveAttribute('href', site.cvPath)
     }
+  })
+
+  it('displays role tracks across SWE, Mobile (iOS/Android), and Game Dev and wires contact topic selection', async () => {
+    const user = userEvent.setup()
+    Element.prototype.scrollIntoView = vi.fn()
+    renderPortfolio('/')
+
+    expect(screen.getByRole('heading', { name: 'Frontend & Software Dev' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Mobile App Developer' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Game Dev & Collaboration' })).toBeInTheDocument()
+
+    expect(screen.getByText('ASP.NET MVC 5 / .NET')).toBeInTheDocument()
+    expect(screen.getByText('Swift (iOS Development)')).toBeInTheDocument()
+    expect(screen.getByText('Android Development')).toBeInTheDocument()
+    expect(screen.getAllByText('C++').length).toBeGreaterThanOrEqual(1)
+    expect(screen.getAllByText('Java').length).toBeGreaterThanOrEqual(1)
+
+    await user.click(screen.getByRole('button', { name: /collaborate on a project/i }))
+    expect(
+      screen.getByRole('button', { name: /game dev collaboration/i }),
+    ).toHaveAttribute('aria-pressed', 'true')
   })
 
   it('toggles night dark mode cleanly and persists preference', async () => {

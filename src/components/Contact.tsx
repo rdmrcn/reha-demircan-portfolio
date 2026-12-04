@@ -9,9 +9,16 @@ type FeedbackState = 'idle' | 'sent' | 'draft-opened' | 'copied' | 'invalid'
 const CONTACT_ENDPOINT =
   (import.meta.env.VITE_CONTACT_ENDPOINT as string | undefined)?.trim() || '/api/contact'
 
-export function Contact() {
+type ContactProps = {
+  selectedTopic?: string
+  onTopicChange?: (topicId: string) => void
+}
+
+export function Contact({ selectedTopic, onTopicChange }: ContactProps = {}) {
   const { t } = useLocale()
-  const [topic, setTopic] = useState<string>(uiCopy.contact.topics[0].id)
+  const [internalTopic, setInternalTopic] = useState<string>(uiCopy.contact.topics[0].id)
+  const topic = selectedTopic ?? internalTopic
+  const setTopic = onTopicChange ?? setInternalTopic
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
   const [message, setMessage] = useState('')
