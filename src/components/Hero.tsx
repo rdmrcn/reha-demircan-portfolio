@@ -14,7 +14,7 @@ export function Hero() {
       setCopied(true)
       window.setTimeout(() => setCopied(false), 2200)
     } catch {
-      window.location.href = `mailto:${site.email}`
+      window.location.assign(`mailto:${site.email}`)
     }
   }
 
@@ -23,9 +23,12 @@ export function Hero() {
       <div className="mx-auto max-w-6xl">
         <div className="grid items-start gap-10 lg:grid-cols-[1.45fr_0.85fr] lg:gap-14">
           <div className="animate-reveal">
-            <div className="inline-flex items-start gap-2.5 border-b border-rule pb-3 font-mono text-[11.5px] leading-relaxed tracking-[0.04em] text-muted sm:items-center">
-              <span className="mt-1.5 size-2 shrink-0 rounded-full bg-status sm:mt-0" aria-hidden="true" />
-              <span>{t(site.availability)}</span>
+            <div className="inline-flex flex-col gap-1 border-b border-rule pb-3 font-mono text-[11.5px] leading-relaxed tracking-[0.04em] text-muted">
+              <div className="inline-flex items-start gap-2.5 sm:items-center">
+                <span className="mt-1.5 size-2 shrink-0 rounded-full bg-status sm:mt-0" aria-hidden="true" />
+                <span>{t(site.availability)}</span>
+              </div>
+              <span className="pl-4.5 text-[11px] text-ink-soft/80">{t(site.availabilityMeta)}</span>
             </div>
 
             <h1 className="mt-7 font-serif text-[clamp(2.35rem,5.2vw,4.35rem)] leading-[1.06] font-normal tracking-[-0.025em] text-ink">
@@ -98,7 +101,7 @@ export function Hero() {
                   width={460}
                   height={460}
                   fetchPriority="high"
-                  className="h-full w-full object-cover object-top"
+                  className="h-full w-full object-cover object-top brightness-[1.06] contrast-[1.03]"
                 />
                 <div
                   aria-hidden="true"

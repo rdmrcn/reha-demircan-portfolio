@@ -23,7 +23,7 @@ export type FlagshipCaseStudy = {
   github: string
   stack: string[]
   metrics: {
-    value: string
+    value: LocalizedText
     label: LocalizedText
   }[]
   highlights: LocalizedText[]
@@ -33,6 +33,7 @@ export type FlagshipCaseStudy = {
     architecture: LocalizedText[]
     tradeoffs: LocalizedText[]
     verification: LocalizedText[]
+    nextStep: LocalizedText
   }
 }
 
@@ -42,6 +43,7 @@ export type ProjectItem = {
   year: string
   category: ProjectCategory
   presentation: 'browser' | 'mobile' | 'desktop' | 'architecture'
+  originBadge?: LocalizedText
   tagline: LocalizedText
   description: LocalizedText
   architectureNote: LocalizedText
@@ -68,7 +70,14 @@ export type CapabilityGroup = {
   index: string
   title: LocalizedText
   summary: LocalizedText
-  items: string[]
+  core: string[]
+  working: string[]
+}
+
+export const categoryLabels: Record<ProjectCategory, LocalizedText> = {
+  frontend: { en: 'Frontend & Web', tr: 'Frontend & Web' },
+  fullstack: { en: 'Full-Stack & SQL', tr: 'Full-Stack & SQL' },
+  mobile: { en: 'Mobile', tr: 'Mobil' },
 }
 
 export const site = {
@@ -83,8 +92,12 @@ export const site = {
     tr: 'İstanbul, Türkiye (UTC+3)',
   },
   availability: {
-    en: 'Open to Software, Frontend & Mobile roles · TR / International Remote',
-    tr: 'Yazılım, Frontend ve Mobil pozisyonlara açık · TR / Yurt Dışı Uzaktan',
+    en: 'Open to Software, Frontend & Mobile roles · Hybrid / International Remote',
+    tr: 'Yazılım, Frontend ve Mobil rollere açık · Hibrit / Yurt Dışı Uzaktan',
+  },
+  availabilityMeta: {
+    en: 'Graduating 2027 · EU / UK / TR timezone overlap',
+    tr: '2027 Mezunu · AB / Birleşik Krallık / TR saat dilimi uyumlu',
   },
   heroTitleStart: {
     en: 'Software engineer building',
@@ -99,8 +112,8 @@ export const site = {
     tr: '',
   },
   heroSummary: {
-    en: 'Final-year Software Engineering student at Istinye University with industry internships spanning React/TypeScript product UI (Software Persona) and C#/.NET SQL backend systems (TNC Group). I design and ship tested Next.js web applications, mobile flows, and relational backends.',
-    tr: 'İstinye Üniversitesi Yazılım Mühendisliği son sınıf öğrencisiyim. Software Persona’da React/TypeScript ürün arayüzleri, TNC Group bünyesinde C#/.NET ve SQL Server bilgi sistemleri üzerine staj deneyimine sahibim. Test edilmiş Next.js web uygulamaları, mobil akışlar ve ilişkisel backend sistemleri geliştiriyorum.',
+    en: 'Final-year Software Engineering student at Istinye University with industry internships in React/TypeScript product UI (Software Persona) and C#/.NET SQL Server systems (TNC Group). I build tested Next.js storefronts, full-stack SQL platforms, and mobile catalog apps.',
+    tr: 'İstinye Üniversitesi Yazılım Mühendisliği son sınıf öğrencisiyim. Software Persona’da React/TypeScript ürün arayüzleri, TNC Group bünyesinde C#/.NET ve SQL Server bilgi sistemleri üzerine staj deneyimine sahibim. Test edilmiş Next.js web uygulamaları, ilişkisel backend sistemleri ve mobil uygulamalar geliştiriyorum.',
   },
   portraitCaption: {
     en: 'B.Sc. Software Engineering ’27',
@@ -129,12 +142,19 @@ export const site = {
 export const uiCopy = {
   skipToContent: { en: 'Skip to content', tr: 'İçeriğe geç' },
   nav: {
-    work: { en: 'Case Studies', tr: 'Projeler' },
-    projects: { en: 'Archive', tr: 'Arşiv' },
+    home: { en: 'Home', tr: 'Ana Sayfa' },
+    work: { en: 'Projects', tr: 'Projeler' },
+    blog: { en: 'Blog', tr: 'Blog' },
     experience: { en: 'Experience', tr: 'Deneyim' },
     stack: { en: 'Capabilities', tr: 'Yetkinlikler' },
     contact: { en: 'Contact', tr: 'İletişim' },
     cv: { en: 'Resume', tr: 'CV' },
+    primaryAria: { en: 'Primary navigation', tr: 'Ana gezinme' },
+    languageAria: { en: 'Language', tr: 'Dil seçimi' },
+    switchToDark: { en: 'Switch to dark mode', tr: 'Karanlık moda geç' },
+    switchToLight: { en: 'Switch to light mode', tr: 'Aydınlık moda geç' },
+    openMenu: { en: 'Open navigation menu', tr: 'Menüyü aç' },
+    closeMenu: { en: 'Close navigation menu', tr: 'Menüyü kapat' },
   },
   hero: {
     ctaWork: { en: 'Explore case studies', tr: 'Öne çıkan projeleri incele' },
@@ -153,13 +173,15 @@ export const uiCopy = {
       tr: 'Üretim standartlarında kurgulanan uçtan uca sistemler.',
     },
     description: {
-      en: 'Both applications are deployed live and built from scratch with strict TypeScript, domain-level validation, bilingual UX, and automated test coverage rather than template boilerplate.',
-      tr: 'Her iki uygulama da canlı ortamda yayınlanmakta olup; hazır şablonlar yerine strict TypeScript, domain doğrulama katmanları, çift dilli deneyim ve otomatik test kapsamıyla sıfırdan geliştirildi.',
+      en: 'Both applications are deployed live and built from scratch with strict TypeScript, domain-level validation, bilingual UX, and automated unit and end-to-end tests.',
+      tr: 'Her iki uygulama da canlı ortamda yayınlanmakta olup strict TypeScript, domain doğrulama katmanları, çift dilli deneyim ve otomatik birim/E2E test kapsamıyla sıfırdan geliştirildi.',
     },
     liveDemo: { en: 'Live site', tr: 'Canlı site' },
     sourceCode: { en: 'Source code', tr: 'Kaynak kod' },
-    architectureNotes: { en: 'Architecture notes', tr: 'Mimari notlar' },
-    inspectScreen: { en: 'Inspect full screen', tr: 'Tam ekran incele' },
+    architectureNotes: { en: 'Full case study', tr: 'Detay sayfası' },
+    viewAllProjects: { en: 'All projects', tr: 'Tüm projeler' },
+    inspectScreen: { en: 'Open case study', tr: 'Detay sayfasını aç' },
+    screensAria: { en: 'screens', tr: 'ekran görüntüleri' },
   },
   archive: {
     eyebrow: { en: '02 · Selected Engineering Work', tr: '02 · Seçili Mühendislik Çalışmaları' },
@@ -168,8 +190,12 @@ export const uiCopy = {
       tr: 'Full-stack, mobil ve veri tabanı projeleri.',
     },
     description: {
-      en: 'Additional systems across React, Node/Express, SQL Server, Flutter, C#/.NET, and Unity. Select any project to inspect screens and architectural notes.',
+      en: 'Additional systems built across React, Node/Express, SQL Server, Flutter, C#/.NET, and Unity. Select any card to inspect screens and architectural notes.',
       tr: 'React, Node/Express, SQL Server, Flutter, C#/.NET ve Unity ile geliştirilmiş diğer projeler. Ekran görüntüleri ve mimari detaylar için herhangi bir projeyi açabilirsiniz.',
+    },
+    filterAria: {
+      en: 'Filter projects by engineering track',
+      tr: 'Projeleri mühendislik alanına göre filtrele',
     },
     filters: [
       { id: 'all' as ProjectFilter, label: { en: 'All work', tr: 'Tümü' } },
@@ -178,10 +204,35 @@ export const uiCopy = {
       { id: 'mobile' as ProjectFilter, label: { en: 'Mobile', tr: 'Mobil' } },
     ],
     details: { en: 'Details', tr: 'Detaylar' },
+    liveBadge: { en: 'Live', tr: 'Canlı' },
     blueprintBadge: { en: 'System Architecture', tr: 'Sistem Mimarisi' },
+    fathomDiagram: {
+      headerLeft: { en: 'Monorepo Topology', tr: 'Monorepo Mimarisi' },
+      headerRight: { en: 'SQL Server 2022 · Express 5', tr: 'SQL Server 2022 · Express 5' },
+      webSummary: {
+        en: 'React 19 · TanStack Query · dnd-kit Kanban · ⌘K',
+        tr: 'React 19 · TanStack Query · dnd-kit Kanban · ⌘K',
+      },
+      apiSummary: {
+        en: 'Express 5 · Rotating JWT · RBAC · Tool-Using AI',
+        tr: 'Express 5 · Rotasyonlu JWT · RBAC · Araç Kullanan AI',
+      },
+      sqlSummary: {
+        en: 'T-SQL Views · OUTPUT Keys · reporting_reader',
+        tr: 'T-SQL View’lar · OUTPUT Anahtarları · reporting_reader',
+      },
+      sharedFooter: {
+        en: 'packages/shared Zod DTOs',
+        tr: 'packages/shared ortak Zod DTO’ları',
+      },
+      testFooter: {
+        en: 'Vitest Unit + Live SQL Integration',
+        tr: 'Vitest Birim + Canlı SQL Entegrasyonu',
+      },
+    },
   },
   experience: {
-    eyebrow: { en: '03 · Experience & Education', tr: '03 · Deneyim ve Eğitim' },
+    eyebrow: { en: '04 · Experience & Education', tr: '04 · Deneyim ve Eğitim' },
     title: {
       en: 'Industry internships backed by a Software Engineering degree.',
       tr: 'Yazılım Mühendisliği eğitimi ve sektör stajı deneyimi.',
@@ -191,27 +242,30 @@ export const uiCopy = {
     languagesLabel: { en: 'Spoken Languages', tr: 'Yabancı Diller' },
   },
   capabilities: {
-    eyebrow: { en: '04 · Technical Capabilities', tr: '04 · Teknik Yetkinlikler' },
+    eyebrow: { en: '05 · Technical Capabilities', tr: '05 · Teknik Yetkinlikler' },
     title: {
       en: 'Pragmatic stack across web, mobile, and relational data.',
       tr: 'Web, mobil ve ilişkisel veri tabanı katmanlarında pratik yetkinlik.',
     },
     description: {
-      en: 'Grouped by engineering discipline and backed by repositories you can audit directly.',
-      tr: 'Mühendislik disiplinlerine göre gruplandırılmış ve doğrudan GitHub repolarında doğrulanabilir teknoloji yığını.',
+      en: 'Grouped by engineering discipline and separated into primary daily tools versus working-level technologies—each backed by public repositories.',
+      tr: 'Mühendislik disiplinlerine göre gruplandırılmış; ana üretim araçları ile çalışma düzeyindeki teknolojileri net biçimde ayıran ve GitHub repolarında doğrulanabilir yığın.',
     },
+    coreLabel: { en: 'Primary Stack', tr: 'Ana Yetkinlikler' },
+    workingLabel: { en: 'Working Knowledge', tr: 'Çalışma Düzeyi' },
   },
   contact: {
-    eyebrow: { en: '05 · Contact', tr: '05 · İletişim' },
+    eyebrow: { en: '06 · Contact', tr: '06 · İletişim' },
     title: {
       en: 'Hiring for a software, frontend, or mobile role?',
       tr: 'Yazılım, frontend veya mobil ekibiniz için mühendis mi arıyorsunuz?',
     },
     description: {
-      en: 'Available for full-time, new-grad, and remote engineering positions in Türkiye, Europe, and international teams. Reach out directly by email or compose a note below.',
+      en: 'Available for full-time, new-grad, and remote engineering positions in Türkiye, Europe, and international teams. Send a note directly or use your preferred channel.',
       tr: 'Türkiye, Avrupa ve uluslararası uzaktan/hibrit ekiplerde tam zamanlı yazılım mühendisi, frontend veya mobil geliştirici rolleri için görüşmeye hazırım.',
     },
     directTitle: { en: 'Direct channels', tr: 'Doğrudan iletişim' },
+    openGmail: { en: 'Compose in Gmail', tr: 'Gmail ile yaz' },
     topicLabel: { en: 'Topic', tr: 'Konu' },
     topics: [
       { id: 'role', label: { en: 'Software / Frontend Role', tr: 'Yazılım / Frontend Pozisyonu' } },
@@ -227,15 +281,24 @@ export const uiCopy = {
       en: 'Share the role, team, tech stack, or interview details...',
       tr: 'Pozisyon, ekip, teknoloji yığını veya görüşme detaylarını paylaşabilirsiniz...',
     },
-    openMailClient: { en: 'Open in email client', tr: 'E-posta uygulamasında aç' },
+    sendMessage: { en: 'Send message', tr: 'Mesaj gönder' },
+    sending: { en: 'Sending...', tr: 'Gönderiliyor...' },
     copyMessage: { en: 'Copy message & email', tr: 'Mesajı ve e-postayı kopyala' },
+    sentSuccess: {
+      en: 'Message delivered. Thanks for reaching out—I will reply shortly.',
+      tr: 'Mesajınız iletildi. İlginiz için teşekkürler, en kısa sürede dönüş yapacağım.',
+    },
     draftOpened: {
-      en: 'Email draft opened. If no mail app launched, use "Copy message & email" next to it.',
-      tr: 'E-posta taslağı açıldı. Mail uygulamanız açılmadıysa yanındaki kopyala düğmesini kullanabilirsiniz.',
+      en: 'Opened your email draft with this message prefilled. Prefer webmail? Use "Compose in Gmail" or "Copy message & email".',
+      tr: 'E-posta taslağı mesajınızla hazır şekilde açıldı. Tarayıcı postası kullanıyorsanız "Gmail ile yaz" veya kopyala düğmesini kullanabilirsiniz.',
     },
     copiedDraft: {
-      en: 'Message and recipient email copied — paste directly into Gmail, Outlook, or LinkedIn.',
-      tr: 'Mesaj ve e-posta adresi kopyalandı — doğrudan Gmail, Outlook veya LinkedIn’e yapıştırabilirsiniz.',
+      en: 'Message and recipient email copied—paste directly into Gmail, Outlook, or LinkedIn.',
+      tr: 'Mesaj ve e-posta adresi kopyalandı; doğrudan Gmail, Outlook veya LinkedIn’e yapıştırabilirsiniz.',
+    },
+    validationError: {
+      en: 'Please fill in your name, a valid email address, and a brief message.',
+      tr: 'Lütfen adınızı, geçerli bir e-posta adresini ve kısa bir mesajı girin.',
     },
   },
   modal: {
@@ -243,6 +306,7 @@ export const uiCopy = {
     architecture: { en: 'Architecture & Implementation', tr: 'Mimari ve Uygulama' },
     tradeoffs: { en: 'Key Engineering Trade-offs', tr: 'Mühendislik Kararları' },
     verification: { en: 'Testing & Verification', tr: 'Test ve Doğrulama' },
+    nextStep: { en: 'Next Production Step', tr: 'Sonraki Üretim Adımı' },
     close: { en: 'Close modal', tr: 'Pencereyi kapat' },
     prev: { en: 'Previous screen', tr: 'Önceki ekran' },
     next: { en: 'Next screen', tr: 'Sonraki ekran' },
@@ -293,9 +357,18 @@ export const flagshipCaseStudies: FlagshipCaseStudy[] = [
       'Playwright',
     ],
     metrics: [
-      { value: '77 + 49', label: { en: 'Vitest unit + Playwright E2E tests', tr: 'Vitest birim + Playwright E2E testi' } },
-      { value: '6 Countries', label: { en: 'TR, US, CA, DE, AT & GB checkout', tr: 'TR, US, CA, DE, AT & GB teslimat' } },
-      { value: '41 Routes', label: { en: 'Static & dynamic App Router pages', tr: 'Statik ve dinamik App Router rotası' } },
+      {
+        value: { en: '77 + 49', tr: '77 + 49' },
+        label: { en: 'Vitest unit + Playwright E2E tests', tr: 'Vitest birim + Playwright E2E testi' },
+      },
+      {
+        value: { en: '6 Countries', tr: '6 Ülke' },
+        label: { en: 'TR, US, CA, DE, AT & GB checkout', tr: 'TR, US, CA, DE, AT ve GB teslimat' },
+      },
+      {
+        value: { en: '41 Routes', tr: '41 Rota' },
+        label: { en: 'Static & dynamic App Router pages', tr: 'Statik ve dinamik App Router sayfası' },
+      },
     ],
     highlights: [
       {
@@ -376,6 +449,10 @@ export const flagshipCaseStudies: FlagshipCaseStudy[] = [
           tr: 'Production build üzerinde hem masaüstü hem mobil görünümde çalışan 49 Playwright E2E testi, strict tsc --noEmit ve ESLint doğrulaması.',
         },
       ],
+      nextStep: {
+        en: 'Connect the existing OrderRepository and PaymentProvider seams to PostgreSQL and Stripe Checkout webhooks with transactional inventory locks.',
+        tr: 'Mevcut OrderRepository ve PaymentProvider arayüzlerini işlem bütünlüklü stok kilidiyle PostgreSQL ve Stripe Checkout webhook akışına bağlamak.',
+      },
     },
   },
   {
@@ -413,9 +490,18 @@ export const flagshipCaseStudies: FlagshipCaseStudy[] = [
       'GitHub Actions',
     ],
     metrics: [
-      { value: '93–100', label: { en: 'Lighthouse Performance, 100 A11y/SEO', tr: 'Lighthouse Performans, 100 Erişilebilirlik/SEO' } },
-      { value: '60-Day', label: { en: 'Deterministic seeded availability engine', tr: 'Deterministik müsaitlik simülasyon motoru' } },
-      { value: 'EN / TR', label: { en: 'Persisted bilingual UI & concierge', tr: 'Kalıcı çift dilli arayüz ve konsiyerj' } },
+      {
+        value: { en: '93–100', tr: '93–100' },
+        label: { en: 'Lighthouse Performance, 100 A11y/SEO', tr: 'Lighthouse Performans, 100 Erişilebilirlik/SEO' },
+      },
+      {
+        value: { en: '60-Day', tr: '60 Günlük' },
+        label: { en: 'Deterministic seeded availability engine', tr: 'Deterministik müsaitlik simülasyon motoru' },
+      },
+      {
+        value: { en: 'EN / TR', tr: 'EN / TR' },
+        label: { en: 'Persisted bilingual UI & concierge', tr: 'Kalıcı çift dilli arayüz ve konsiyerj' },
+      },
     ],
     highlights: [
       {
@@ -496,6 +582,10 @@ export const flagshipCaseStudies: FlagshipCaseStudy[] = [
           tr: '8 rotanın tamamında Lighthouse denetimi: Mobil Performans 93–99, Masaüstü Performans 100; Erişilebilirlik, En İyi Uygulamalar ve SEO 100.',
         },
       ],
+      nextStep: {
+        en: 'Swap the client storage adapter for an ASP.NET Core Web API + SQL Server reservation ledger so multi-guest occupancy updates in real time.',
+        tr: 'İstemci depolama katmanını ASP.NET Core Web API ve SQL Server rezervasyon defterine bağlayarak çok kullanıcılı gerçek zamanlı müsaitlik senkronizasyonu eklemek.',
+      },
     },
   },
 ]
@@ -507,6 +597,7 @@ export const archiveProjects: ProjectItem[] = [
     year: '2026',
     category: 'fullstack',
     presentation: 'architecture',
+    originBadge: { en: 'System Architecture', tr: 'Sistem Mimarisi' },
     tagline: {
       en: 'Full-stack project ops platform backed by SQL Server 2022, rotating JWTs, RBAC, and a tool-using AI assistant.',
       tr: 'SQL Server 2022, rotasyonlu JWT, rol tabanlı yetkilendirme ve araç kullanan AI asistanlı operasyon yönetim sistemi.',
@@ -610,6 +701,7 @@ export const archiveProjects: ProjectItem[] = [
     year: '2026',
     category: 'frontend',
     presentation: 'browser',
+    originBadge: { en: 'Internship · Software Persona', tr: 'Staj · Software Persona' },
     tagline: {
       en: 'Responsive motorcycle catalog storefront with category tabs, live search, and spec cards built in React.',
       tr: 'Kategori sekmeleri, canlı arama ve teknik özellik kartlarına sahip React motosiklet katalog vitrini.',
@@ -643,6 +735,7 @@ export const archiveProjects: ProjectItem[] = [
     year: '2026',
     category: 'fullstack',
     presentation: 'desktop',
+    originBadge: { en: 'Internship · Software Persona', tr: 'Staj · Software Persona' },
     tagline: {
       en: 'Relational e-commerce SQL Server schema with normalized PK/FK constraints, analytical views, and backup scripts.',
       tr: 'Normalize PK/FK ilişkileri, analitik view’lar ve yedekleme senaryoları içeren SQL Server e-ticaret veri tabanı.',
@@ -671,12 +764,13 @@ export const archiveProjects: ProjectItem[] = [
     year: '2026',
     category: 'frontend',
     presentation: 'browser',
+    originBadge: { en: 'Internship · Software Persona', tr: 'Staj · Software Persona' },
     tagline: {
       en: 'React CRUD daily task manager with priority tags, completion progress bar, live search, and local persistence.',
       tr: 'Öncelik etiketleri, ilerleme çubuğu, canlı arama ve yerel depolama sunan React CRUD görev yöneticisi.',
     },
     description: {
-      en: 'Clean single-page productivity app built with React and Tailwind CSS during internship. Supports full task CRUD, optional descriptions/priorities/due dates, status filtering, sorting, bulk actions, and localStorage sync.',
+      en: 'Single-page productivity app built with React and Tailwind CSS during internship. Supports full task CRUD, optional descriptions/priorities/due dates, status filtering, sorting, bulk actions, and localStorage sync.',
       tr: 'Staj sürecinde React ve Tailwind CSS ile geliştirilen günlük görev yöneticisi. Tam CRUD akışı, öncelik/tarih alanları, durum filtreleme, sıralama ve localStorage kalıcılığı içerir.',
     },
     architectureNote: {
@@ -699,6 +793,7 @@ export const archiveProjects: ProjectItem[] = [
     year: '2026',
     category: 'mobile',
     presentation: 'mobile',
+    originBadge: { en: 'Studio Technical Case', tr: 'Stüdyo Teknik Case' },
     tagline: {
       en: 'Mobile collapse/blast puzzle game prototype built in Unity & C# as a studio technical case study.',
       tr: 'Bir oyun stüdyosu teknik case çalışması olarak Unity ve C# ile geliştirilen mobil puzzle oyunu prototipi.',
@@ -738,17 +833,17 @@ export const experiences: ExperienceEntry[] = [
     duration: { en: '3 months', tr: '3 ay' },
     location: { en: 'Istanbul, Türkiye', tr: 'İstanbul, Türkiye' },
     summary: {
-      en: 'Delivered frontend React applications alongside MVC/API integrations and relational SQL Server reporting databases.',
-      tr: 'React tabanlı web arayüzlerinin yanı sıra MVC/API entegrasyonları ve ilişkisel SQL Server raporlama veri tabanları geliştirdim.',
+      en: 'Shipped React product interfaces, MVC/REST API integrations, and a normalized SQL Server e-commerce reporting schema.',
+      tr: 'React tabanlı ürün arayüzleri, MVC/REST API entegrasyonları ve normalize edilmiş SQL Server e-ticaret raporlama veri tabanı geliştirdim.',
     },
     highlights: [
       {
-        en: 'Built component-driven React & JavaScript web apps (Legendary Gears catalog, TaskFlow CRUD workspace) with responsive layouts and client state management.',
-        tr: 'Responsive tasarım ve bileşen tabanlı React & JavaScript mimarisiyle ürün katalog ve CRUD görev yönetim uygulamaları (Legendary Gears, TaskFlow) geliştirdim.',
+        en: 'Shipped two component-driven React applications (Legendary Gears catalog storefront and TaskFlow CRUD workspace) with responsive layouts, live search, and predictable client state.',
+        tr: 'Responsive tasarım, canlı arama ve bileşen tabanlı React mimarisiyle iki web uygulaması (Legendary Gears katalog ve TaskFlow CRUD görev yöneticisi) teslim ettim.',
       },
       {
-        en: 'Connected frontend views to backend MVC and REST API layers while modeling NovaStoreDB in Microsoft SQL Server with PK/FK constraints, JOIN views, and aggregate reporting.',
-        tr: 'Ön yüz ekranlarını MVC ve REST API katmanlarına bağladım; Microsoft SQL Server üzerinde PK/FK ilişkili NovaStoreDB veri modeli, view’lar ve toplulaştırma raporları oluşturdum.',
+        en: 'Integrated frontend views with ASP.NET MVC and REST API layers while modeling the 5-table NovaStoreDB schema in SQL Server with PK/FK constraints, JOIN views, and aggregate reporting queries.',
+        tr: 'Ön yüz ekranlarını ASP.NET MVC ve REST API katmanlarına bağladım; Microsoft SQL Server üzerinde PK/FK ilişkili 5 tablolu NovaStoreDB şemasını, JOIN view’larını ve rapor sorgularını oluşturdum.',
       },
     ],
     stack: ['React', 'TypeScript', 'JavaScript', 'ASP.NET MVC', 'REST API', 'SQL Server'],
@@ -767,17 +862,17 @@ export const experiences: ExperienceEntry[] = [
     duration: { en: '2 months', tr: '2 ay' },
     location: { en: 'Istanbul, Türkiye', tr: 'İstanbul, Türkiye' },
     summary: {
-      en: 'Supported internal information systems with a backend focus on C#, .NET, SQL Server, Entity Framework, and technical analysis.',
-      tr: 'Kurum içi bilgi sistemlerinde C#, .NET, SQL Server, Entity Framework ve teknik analiz odaklı çalışmalar yürüttüm.',
+      en: 'Supported internal information systems with a backend focus on C#, .NET, Entity Framework, SQL Server, and technical reporting.',
+      tr: 'Kurum içi bilgi sistemlerinde C#, .NET, Entity Framework, SQL Server ve teknik raporlama odaklı çalışmalar yürüttüm.',
     },
     highlights: [
       {
-        en: 'Contributed to backend workflows and internal data tooling using C#, .NET, Entity Framework, and SQL Server API layers.',
+        en: 'Contributed to backend workflows and internal data tooling across C#, .NET, Entity Framework, and SQL Server API layers.',
         tr: 'C#, .NET, Entity Framework ve SQL Server API katmanlarıyla kurum içi iş akışlarına ve veri araçlarına katkı sağladım.',
       },
       {
-        en: 'Performed technical analysis, structured spreadsheet reporting, and cross-functional IT support across engineering workflows.',
-        tr: 'Teknik analiz, yapısal Excel raporlamaları ve ekip içi bilgi teknolojileri süreçlerinde görev aldım.',
+        en: 'Delivered structured technical analysis, operational spreadsheet reporting, and day-to-day IT support for internal teams.',
+        tr: 'Teknik analiz, yapısal raporlama ve kurum içi ekipler için günlük bilgi teknolojileri destek süreçlerini yürüttüm.',
       },
     ],
     stack: ['C#', '.NET', 'Entity Framework', 'SQL Server', 'REST API'],
@@ -803,33 +898,37 @@ export const education = {
   },
 } as const
 
-export const certifications = [
+export const certifications: readonly {
+  title: string
+  issuer: string
+  date: LocalizedText
+}[] = [
   {
     title: 'Foundational C# with Microsoft',
     issuer: 'freeCodeCamp',
-    date: 'Dec 2024',
+    date: { en: 'Dec 2024', tr: 'Ara 2024' },
   },
   {
     title: 'ASP.NET Core MVC',
     issuer: 'Turkcell Geleceği Yazanlar',
-    date: 'Nov 2025',
+    date: { en: 'Nov 2025', tr: 'Kas 2025' },
   },
   {
     title: 'Google IT Support',
     issuer: 'Google',
-    date: 'Dec 2025',
+    date: { en: 'Dec 2025', tr: 'Ara 2025' },
   },
   {
     title: 'HTML, CSS & JavaScript Certification',
     issuer: 'Udemy',
-    date: 'Nov 2025',
+    date: { en: 'Nov 2025', tr: 'Kas 2025' },
   },
   {
     title: 'Unity Game Development',
     issuer: 'BTK Akademi',
-    date: 'Jul 2024',
+    date: { en: 'Jul 2024', tr: 'Tem 2024' },
   },
-] as const
+]
 
 export const spokenLanguages = [
   {
@@ -859,7 +958,7 @@ export const capabilityGroups: CapabilityGroup[] = [
       en: 'Component architecture, strict TypeScript state modeling, accessible UI primitives, and Core Web Vitals optimization.',
       tr: 'Bileşen mimarisi, strict TypeScript state modellemesi, erişilebilir arayüz bileşenleri ve Core Web Vitals optimizasyonu.',
     },
-    items: [
+    core: [
       'React 19',
       'Next.js (App Router)',
       'TypeScript',
@@ -869,45 +968,38 @@ export const capabilityGroups: CapabilityGroup[] = [
       'TanStack Query',
       'React Hook Form',
       'Zod',
-      'shadcn/ui & Base UI',
     ],
-  },
-  {
-    id: 'mobile',
-    index: '02',
-    title: { en: 'Mobile Development', tr: 'Mobil Uygulama Geliştirme' },
-    summary: {
-      en: 'Cross-platform mobile UI architecture, touch-first navigation flows, catalog/cart state, and interactive mobile prototypes.',
-      tr: 'Çapraz platform mobil arayüz mimarisi, dokunmatik gezinme akışları, katalog/sepet durum yönetimi ve mobil prototipler.',
-    },
-    items: [
-      'Flutter',
-      'Dart',
-      'Swift',
-      'Unity (C#)',
-      'Mobile-First Responsive UX',
-      'JSON Data Modeling',
-    ],
+    working: ['shadcn/ui & Base UI'],
   },
   {
     id: 'backend',
-    index: '03',
+    index: '02',
     title: { en: 'Backend & Relational Data', tr: 'Backend ve Veri Tabanı' },
     summary: {
       en: 'RESTful API design, server-side pricing and validation boundaries, JWT auth/RBAC, and normalized SQL Server schemas.',
       tr: 'REST API tasarımı, sunucu taraflı doğrulama sınırları, JWT/RBAC yetkilendirme ve normalize SQL Server şemaları.',
     },
-    items: [
+    core: [
       'C#',
       '.NET / ASP.NET Core MVC',
-      'Node.js & Express',
-      'REST APIs',
       'Microsoft SQL Server',
       'T-SQL & Reporting Views',
+      'Node.js & Express',
+      'REST APIs',
       'Entity Framework',
-      'LINQ',
-      'MongoDB',
     ],
+    working: ['LINQ', 'MongoDB'],
+  },
+  {
+    id: 'mobile',
+    index: '03',
+    title: { en: 'Mobile Development', tr: 'Mobil Uygulama Geliştirme' },
+    summary: {
+      en: 'Cross-platform mobile UI architecture, touch-first navigation flows, catalog/cart state, and interactive mobile prototypes.',
+      tr: 'Çapraz platform mobil arayüz mimarisi, dokunmatik gezinme akışları, katalog/sepet durum yönetimi ve mobil prototipler.',
+    },
+    core: ['Flutter', 'Dart', 'Mobile-First Responsive UX', 'JSON Data Modeling'],
+    working: ['Swift', 'Unity (C#)'],
   },
   {
     id: 'delivery',
@@ -917,14 +1009,7 @@ export const capabilityGroups: CapabilityGroup[] = [
       en: 'Unit and end-to-end test automation, static analysis, CI workflows, and production deployments on Vercel and GitHub Actions.',
       tr: 'Birim ve uçtan uca test otomasyonu, statik kod analizi, CI iş akışları ve Vercel / GitHub Actions dağıtımları.',
     },
-    items: [
-      'Vitest',
-      'Playwright E2E',
-      'ESLint & Oxlint',
-      'Git & GitHub Actions',
-      'Vercel',
-      'Lighthouse Audits',
-      'SEO & Structured Data',
-    ],
+    core: ['Vitest', 'Playwright E2E', 'ESLint & Oxlint', 'Git & GitHub Actions', 'Vercel'],
+    working: ['Lighthouse Audits', 'SEO & Structured Data'],
   },
 ]

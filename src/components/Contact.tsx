@@ -1,10 +1,13 @@
 import { type FormEvent, useState } from 'react'
-import { ArrowUpRight, Check, Copy, Download, Mail } from 'lucide-react'
+import { ArrowUpRight, Check, Copy, Download, Mail, Send } from 'lucide-react'
 import { site, uiCopy } from '../data/portfolio'
 import { useLocale } from '../lib/locale-context'
 import { GitHubIcon, LinkedInIcon } from './icons'
 
-type FeedbackState = 'idle' | 'draft-opened' | 'copied'
+type FeedbackState = 'idle' | 'sent' | 'draft-opened' | 'copied' | 'invalid'
+
+const CONTACT_ENDPOINT =
+  (import.meta.env.VITE_CONTACT_ENDPOINT as string | undefined)?.trim() || '/api/contact'
 
 export function Contact() {
   const { t } = useLocale()
@@ -12,6 +15,8 @@ export function Contact() {
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
   const [message, setMessage] = useState('')
+  const [honeypot, setHoneypot] = useState('')
+  const [submitting, setSubmitting] = useState(false)
   const [emailCopied, setEmailCopied] = useState(false)
   const [feedback, setFeedback] = useState<FeedbackState>('idle')
 
@@ -28,10 +33,62 @@ export function Contact() {
     return { subject, body }
   }
 
-  function handleOpenMail(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault()
+  function buildGmailComposeUrl() {
     const { subject, body } = buildSubjectAndBody()
-    window.location.href = `mailto:${site.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+    const params = new URLSearchParams({
+      view: 'cm',
+      fs: '1',
+      to: site.email,
+      su: subject,
+      body,
+    })
+    return `https://mail.google.com/mail/?${params.toString()}`
+  }
+
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+
+    const cleanName = name.trim()
+    const cleanEmail = email.trim()
+    const cleanMessage = message.trim()
+
+    if (!cleanName || !cleanEmail || !cleanMessage) {
+      setFeedback('invalid')
+      return
+    }
+
+    setSubmitting(true)
+    try {
+      const response = await fetch(CONTACT_ENDPOINT, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          topic: t(activeTopicLabel),
+          name: cleanName,
+          email: cleanEmail,
+          message: cleanMessage,
+          website: honeypot,
+        }),
+      })
+
+      if (response.ok) {
+        setFeedback('sent')
+        setMessage('')
+        return
+      }
+    } catch {
+      // Fall through to client email draft when no delivery endpoint is configured.
+    } finally {
+      setSubmitting(false)
+    }
+
+    const { subject, body } = buildSubjectAndBody()
+    window.location.assign(
+      `mailto:${site.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`,
+    )
     setFeedback('draft-opened')
   }
 
@@ -42,7 +99,9 @@ export function Contact() {
       await navigator.clipboard.writeText(payload)
       setFeedback('copied')
     } catch {
-      window.location.href = `mailto:${site.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+      window.location.assign(
+        `mailto:${site.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`,
+      )
       setFeedback('draft-opened')
     }
   }
@@ -53,7 +112,7 @@ export function Contact() {
       setEmailCopied(true)
       window.setTimeout(() => setEmailCopied(false), 2200)
     } catch {
-      window.location.href = `mailto:${site.email}`
+      window.location.assign(`mailto:${site.email}`)
     }
   }
 
@@ -138,15 +197,27 @@ export function Contact() {
               </div>
             </div>
 
-            <p className="mt-8 border-t border-rule pt-4 font-mono text-[11px] text-muted">
-              {t(site.location)}
-            </p>
+            <div className="mt-8 space-y-1 border-t border-rule pt-4 font-mono text-[11px] text-muted">
+              <p>{t(site.location)}</p>
+              <p>{t(site.availabilityMeta)}</p>
+            </div>
           </aside>
 
           <form
-            onSubmit={handleOpenMail}
+            onSubmit={handleSubmit}
             className="rounded-xl border border-rule bg-paper p-6 sm:p-7"
           >
+            <input
+              type="text"
+              name="website"
+              tabIndex={-1}
+              autoComplete="off"
+              aria-hidden="true"
+              value={honeypot}
+              onChange={(event) => setHoneypot(event.target.value)}
+              className="hidden"
+            />
+
             <fieldset>
               <legend className="font-mono text-[11px] tracking-[0.09em] text-muted uppercase">
                 {t(uiCopy.contact.topicLabel)}
@@ -218,22 +289,38 @@ export function Contact() {
             <div className="mt-5 flex flex-wrap items-center gap-2.5">
               <button
                 type="submit"
-                className="inline-flex items-center gap-2 rounded-md bg-ink px-5 py-2.5 text-sm font-medium text-paper transition-colors hover:bg-ink-soft"
+                disabled={submitting}
+                className="inline-flex items-center gap-2 rounded-md bg-ink px-5 py-2.5 text-sm font-medium text-paper transition-colors hover:bg-ink-soft disabled:cursor-not-allowed disabled:opacity-60"
               >
-                <Mail size={15} />
-                {t(uiCopy.contact.openMailClient)}
+                <Send size={14} />
+                {submitting ? t(uiCopy.contact.sending) : t(uiCopy.contact.sendMessage)}
               </button>
+
+              <a
+                href={buildGmailComposeUrl()}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-md border border-rule-strong bg-sheet px-4 py-2.5 text-sm font-medium text-ink transition-colors hover:border-ink"
+              >
+                <Mail size={14} />
+                {t(uiCopy.contact.openGmail)}
+              </a>
 
               <button
                 type="button"
                 onClick={handleCopyDraft}
-                className="inline-flex items-center gap-2 rounded-md border border-rule-strong bg-sheet px-4 py-2.5 text-sm font-medium text-ink transition-colors hover:border-ink"
+                className="inline-flex items-center gap-2 rounded-md border border-rule bg-sheet px-3.5 py-2.5 text-sm font-medium text-ink-soft transition-colors hover:border-ink hover:text-ink"
               >
                 <Copy size={14} />
                 {t(uiCopy.contact.copyMessage)}
               </button>
             </div>
 
+            {feedback === 'sent' ? (
+              <p role="status" className="mt-3 text-xs font-medium text-status">
+                {t(uiCopy.contact.sentSuccess)}
+              </p>
+            ) : null}
             {feedback === 'draft-opened' ? (
               <p role="status" className="mt-3 text-xs text-ink-soft">
                 {t(uiCopy.contact.draftOpened)}
@@ -242,6 +329,11 @@ export function Contact() {
             {feedback === 'copied' ? (
               <p role="status" className="mt-3 text-xs font-medium text-status">
                 {t(uiCopy.contact.copiedDraft)}
+              </p>
+            ) : null}
+            {feedback === 'invalid' ? (
+              <p role="alert" className="mt-3 text-xs font-medium text-accent">
+                {t(uiCopy.contact.validationError)}
               </p>
             ) : null}
           </form>

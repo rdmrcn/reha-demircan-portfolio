@@ -113,7 +113,7 @@ export function Experience() {
                     <span className="font-medium text-ink">{cert.title}</span>
                     <span className="ml-2 text-xs text-muted">{cert.issuer}</span>
                   </div>
-                  <span className="font-mono text-[11px] text-muted">{cert.date}</span>
+                  <span className="font-mono text-[11px] text-muted">{t(cert.date)}</span>
                 </li>
               ))}
             </ul>

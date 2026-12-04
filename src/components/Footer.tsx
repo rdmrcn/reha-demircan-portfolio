@@ -1,9 +1,11 @@
 import { ArrowUp } from 'lucide-react'
 import { site, uiCopy } from '../data/portfolio'
 import { useLocale } from '../lib/locale-context'
+import { useRouter } from '../lib/router-context'
 
 export function Footer() {
   const { t } = useLocale()
+  const { navigate } = useRouter()
 
   return (
     <footer className="border-t border-rule bg-paper px-5 py-8 sm:px-8">
@@ -16,13 +18,36 @@ export function Footer() {
           <span>{t(uiCopy.footer.builtWith)}</span>
         </div>
 
-        <a
-          href="#top"
-          className="inline-flex items-center gap-1.5 font-mono text-[11px] text-ink-soft transition-colors hover:text-ink"
-        >
-          <span>{t(uiCopy.footer.backToTop)}</span>
-          <ArrowUp size={13} />
-        </a>
+        <div className="flex flex-wrap items-center gap-5">
+          <a
+            href="/projects"
+            onClick={(event) => {
+              event.preventDefault()
+              navigate('/projects')
+            }}
+            className="text-ink-soft transition-colors hover:text-ink"
+          >
+            {t(uiCopy.nav.work)}
+          </a>
+          <a
+            href="/blog"
+            onClick={(event) => {
+              event.preventDefault()
+              navigate('/blog')
+            }}
+            className="text-ink-soft transition-colors hover:text-ink"
+          >
+            {t(uiCopy.nav.blog)}
+          </a>
+          <button
+            type="button"
+            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+            className="inline-flex items-center gap-1.5 font-mono text-[11px] text-ink-soft transition-colors hover:text-ink"
+          >
+            <span>{t(uiCopy.footer.backToTop)}</span>
+            <ArrowUp size={13} />
+          </button>
+        </div>
       </div>
     </footer>
   )

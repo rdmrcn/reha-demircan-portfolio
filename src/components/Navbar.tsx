@@ -1,19 +1,33 @@
 import { useEffect, useState } from 'react'
-import { ArrowUpRight, Menu, X } from 'lucide-react'
+import { ArrowUpRight, Menu, Moon, Sun, X } from 'lucide-react'
 import { site, uiCopy } from '../data/portfolio'
 import { useLocale } from '../lib/locale-context'
+import { useRouter } from '../lib/router-context'
+import { useTheme } from '../lib/theme-context'
 
 export function Navbar() {
   const { locale, setLocale, t } = useLocale()
+  const { theme, toggleTheme } = useTheme()
+  const { pathname, navigate } = useRouter()
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
 
   const navItems = [
-    { href: '#work', label: t(uiCopy.nav.work) },
-    { href: '#projects', label: t(uiCopy.nav.projects) },
-    { href: '#experience', label: t(uiCopy.nav.experience) },
-    { href: '#capabilities', label: t(uiCopy.nav.stack) },
-    { href: '#contact', label: t(uiCopy.nav.contact) },
+    { to: '/', hash: undefined, label: t(uiCopy.nav.home), active: pathname === '/' },
+    {
+      to: '/projects',
+      hash: undefined,
+      label: t(uiCopy.nav.work),
+      active: pathname.startsWith('/projects'),
+    },
+    {
+      to: '/blog',
+      hash: undefined,
+      label: t(uiCopy.nav.blog),
+      active: pathname.startsWith('/blog'),
+    },
+    { to: '/', hash: 'experience', label: t(uiCopy.nav.experience), active: false },
+    { to: '/', hash: 'contact', label: t(uiCopy.nav.contact), active: false },
   ]
 
   useEffect(() => {
@@ -29,6 +43,11 @@ export function Navbar() {
       document.body.style.overflow = ''
     }
   }, [open])
+
+  function handleNavClick(to: string, hash?: string) {
+    setOpen(false)
+    navigate(to, hash ? { hash } : undefined)
+  }
 
   return (
     <>
@@ -47,11 +66,15 @@ export function Navbar() {
         }`}
       >
         <nav
-          aria-label="Primary"
+          aria-label={t(uiCopy.nav.primaryAria)}
           className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5 sm:px-8"
         >
           <a
-            href="#top"
+            href="/"
+            onClick={(event) => {
+              event.preventDefault()
+              handleNavClick('/')
+            }}
             className="flex items-baseline gap-2.5 text-ink transition-opacity hover:opacity-80"
           >
             <span className="font-serif text-xl font-medium tracking-[-0.02em]">
@@ -63,21 +86,33 @@ export function Navbar() {
           </a>
 
           <div className="hidden items-center gap-7 md:flex">
-            {navItems.map((item) => (
-              <a
-                key={item.href}
-                href={item.href}
-                className="text-[13.5px] font-medium text-ink-soft transition-colors hover:text-ink"
-              >
-                {item.label}
-              </a>
-            ))}
+            {navItems.map((item) => {
+              const href = item.hash ? `/#${item.hash}` : item.to
+              return (
+                <a
+                  key={href}
+                  href={href}
+                  aria-current={item.active ? 'page' : undefined}
+                  onClick={(event) => {
+                    event.preventDefault()
+                    handleNavClick(item.to, item.hash)
+                  }}
+                  className={`text-[13.5px] font-medium transition-colors ${
+                    item.active
+                      ? 'text-accent underline decoration-accent/50 underline-offset-8'
+                      : 'text-ink-soft hover:text-ink'
+                  }`}
+                >
+                  {item.label}
+                </a>
+              )
+            })}
           </div>
 
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-2">
             <div
               role="group"
-              aria-label="Language"
+              aria-label={t(uiCopy.nav.languageAria)}
               className="inline-flex items-center rounded-md border border-rule bg-sheet p-0.5 font-mono text-[11px]"
             >
               {(['en', 'tr'] as const).map((code) => {
@@ -100,11 +135,26 @@ export function Navbar() {
               })}
             </div>
 
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-pressed={theme === 'dark'}
+              aria-label={
+                theme === 'dark' ? t(uiCopy.nav.switchToLight) : t(uiCopy.nav.switchToDark)
+              }
+              title={
+                theme === 'dark' ? t(uiCopy.nav.switchToLight) : t(uiCopy.nav.switchToDark)
+              }
+              className="inline-flex size-8 items-center justify-center rounded-md border border-rule bg-sheet text-ink-soft transition-colors hover:border-ink hover:text-ink"
+            >
+              {theme === 'dark' ? <Sun size={15} strokeWidth={1.8} /> : <Moon size={15} strokeWidth={1.8} />}
+            </button>
+
             <a
               href={site.cvPath}
               target="_blank"
               rel="noreferrer"
-              className="hidden min-w-[96px] items-center justify-center gap-1 rounded-md border border-rule bg-sheet px-3 py-1.5 text-[13px] font-medium text-ink transition-colors hover:border-ink sm:inline-flex"
+              className="hidden min-w-[92px] items-center justify-center gap-1 rounded-md border border-rule bg-sheet px-3 py-1.5 text-[13px] font-medium text-ink transition-colors hover:border-ink sm:inline-flex"
             >
               {t(uiCopy.nav.cv)}
               <ArrowUpRight size={13} strokeWidth={1.8} />
@@ -113,7 +163,7 @@ export function Navbar() {
             <button
               type="button"
               className="inline-flex size-9 items-center justify-center rounded-md border border-rule bg-sheet text-ink transition-colors hover:border-ink md:hidden"
-              aria-label={open ? 'Close navigation menu' : 'Open navigation menu'}
+              aria-label={open ? t(uiCopy.nav.closeMenu) : t(uiCopy.nav.openMenu)}
               aria-expanded={open}
               onClick={() => setOpen((value) => !value)}
             >
@@ -125,16 +175,24 @@ export function Navbar() {
         {open ? (
           <div className="border-t border-rule bg-paper md:hidden">
             <div className="mx-auto flex max-w-6xl flex-col px-5 py-4">
-              {navItems.map((item) => (
-                <a
-                  key={item.href}
-                  href={item.href}
-                  onClick={() => setOpen(false)}
-                  className="border-b border-rule/70 py-3.5 text-base font-medium text-ink last:border-b-0"
-                >
-                  {item.label}
-                </a>
-              ))}
+              {navItems.map((item) => {
+                const href = item.hash ? `/#${item.hash}` : item.to
+                return (
+                  <a
+                    key={href}
+                    href={href}
+                    onClick={(event) => {
+                      event.preventDefault()
+                      handleNavClick(item.to, item.hash)
+                    }}
+                    className={`border-b border-rule/70 py-3.5 text-base font-medium last:border-b-0 ${
+                      item.active ? 'text-accent' : 'text-ink'
+                    }`}
+                  >
+                    {item.label}
+                  </a>
+                )
+              })}
               <a
                 href={site.cvPath}
                 target="_blank"
